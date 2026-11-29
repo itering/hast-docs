@@ -163,6 +163,8 @@ With admission enabled, other users need invitation verification. For public cus
 
 Check that the verification file is publicly accessible and unchanged. Use the complete callback URL and matching Token and EncodingAESKey on both sides.
 
+If AIP reports that the verification filename is already registered, download a new `WW_verify_*.txt` file from WeCom and upload that original file unchanged. Confirm it is served at the root of the company domain, then retry verification in WeCom.
+
 </Accordion>
 
 <Accordion title="Cannot load service accounts">
