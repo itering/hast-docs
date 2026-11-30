@@ -93,6 +93,10 @@
     }
   },
   "settings": {
+    "interactivity": {
+      "is_enabled": true,
+      "request_url": "https://example.com/slack/events"
+    },
     "event_subscriptions": {
       "request_url": "https://example.com/slack/events",
       "bot_events": [
@@ -239,9 +243,9 @@
 <Step title="验证回调并保存事件" id="events" stepNumber={4}>
 
 1. 返回 Slack App 后台，确认 `Socket Mode` 已关闭。
-2. 打开 `Event Subscriptions`，开启 `Enable Events`。
-3. 将 AIP 的完整回调地址粘贴到 `Request URL`，等待显示 `Verified`。
-4. 展开 `Subscribe to bot events`，确认包含下表中的五个事件。
+2. 打开 `Event Subscriptions` 并开启 `Enable Events`，将 AIP 的完整回调地址粘贴到 `Request URL`，等待显示 `Verified`。
+3. 展开 `Subscribe to bot events`，确认包含下表中的五个事件。
+4. 打开 `Interactivity & Shortcuts` 并启用 Interactivity；在其 `Request URL` 中也填写同一个完整 AIP 回调地址。不要使用示例地址或其他端点。
 5. 点击 `Save Changes`。如果 Slack 提示重新安装，按提示完成安装。
 
 <Note>

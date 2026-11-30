@@ -91,6 +91,10 @@ AIP の「チャネル」で Slack を追加し、自動作成を選んで名前
     }
   },
   "settings": {
+    "interactivity": {
+      "is_enabled": true,
+      "request_url": "https://example.com/slack/events"
+    },
     "event_subscriptions": {
       "request_url": "https://example.com/slack/events",
       "bot_events": [
@@ -229,9 +233,9 @@ Token と Signing Secret は対応する設定欄にのみ入力し、チャッ�
 <Step title="コールバックとイベントを設定する" id="events" stepNumber={4}>
 
 1. Slack App の設定に戻り、`Socket Mode` がオフであることを確認します。
-2. `Event Subscriptions` を開き、`Enable Events` をオンにします。
-3. AIP のコールバック URL 全体を `Request URL` に貼り付け、`Verified` を待ちます。
-4. `Subscribe to bot events` を開き、以下の五つのイベントを確認します。
+2. `Event Subscriptions` を開き、`Enable Events` をオンにします。AIP のコールバック URL 全体を `Request URL` に貼り付け、`Verified` を待ちます。
+3. `Subscribe to bot events` を開き、以下の五つのイベントを確認します。
+4. `Interactivity & Shortcuts` を開いて Interactivity をオンにし、その `Request URL` にも同じ AIP の完全なコールバック URL を入力します。例示 URL や別のエンドポイントは使用しないでください。
 5. `Save Changes` をクリックします。再インストールを求められたら実行します。
 
 <Note>

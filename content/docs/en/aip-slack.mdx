@@ -91,6 +91,10 @@ Choose `From a manifest`, select your workspace, switch to JSON, and paste the f
     }
   },
   "settings": {
+    "interactivity": {
+      "is_enabled": true,
+      "request_url": "https://example.com/slack/events"
+    },
     "event_subscriptions": {
       "request_url": "https://example.com/slack/events",
       "bot_events": [
@@ -229,9 +233,9 @@ Enter the Token and Signing Secret only in their configuration fields. Do not pa
 <Step title="Verify the callback and save events" id="events" stepNumber={4}>
 
 1. Return to the Slack App settings and confirm `Socket Mode` is off.
-2. Open `Event Subscriptions` and turn on `Enable Events`.
-3. Paste the complete AIP callback into `Request URL` and wait for `Verified`.
-4. Expand `Subscribe to bot events` and check all five events below.
+2. Open `Event Subscriptions`, turn on `Enable Events`, and paste the complete AIP callback into `Request URL`. Wait for `Verified`.
+3. Expand `Subscribe to bot events` and check all five events below.
+4. Open `Interactivity & Shortcuts`, turn on interactivity, and enter the same complete AIP callback URL in its `Request URL` field. Do not use the example URL or a different endpoint.
 5. Select `Save Changes`. Reinstall the App if Slack prompts you to do so.
 
 <Note>
