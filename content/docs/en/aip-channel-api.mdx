@@ -40,6 +40,12 @@ inspect the Agent access summary and source grants described in the
 [client guide](aip-agent-client#identity). Leave an administrative repair to an
 authorized user; the hosted Assistant cannot elevate itself.
 
+<h2 id="native-forms">Publish native Feishu, Lark, or Discord forms</h2>
+
+For an explicitly requested form, use `channel_form_create` once with the message, button, fields, and instructions for processing the submission. It publishes the native form; do not send a second message. Submissions return to the assigned Agent in the original conversation with the sender and answers. Use text, multiline, or select fields; Discord forms support up to five fields.
+
+For an existing Feishu or Lark app, enable the Card action trigger (`card.action.trigger`) callback using the long connection, then publish the app configuration. Discord uses the existing bot Gateway; do not configure an Interactions Endpoint URL.
+
 <h2 id="verify">Verify messages and feedback</h2>
 
 Read back the Agent association and installation. Test a permitted incoming message and confirm the completed Agent run, reply in the original conversation and delivery record. Provider acceptance alone does not prove final delivery.

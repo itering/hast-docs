@@ -38,6 +38,12 @@ Slack の起動規則を置き換える前に現在の設定を読みます。`r
 [クライアントガイド](aip-agent-client#identity) に従って Agent のアクセス概要とソース権限を
 確認します。管理上の修復は権限を持つユーザーに任せます。Assistant は自分の権限を拡張できません。
 
+<h2 id="native-forms">Feishu、Lark、Discord のフォームを公開</h2>
+
+明示的にフォームを依頼された場合は、メッセージ、ボタン、項目、回答の処理方法を指定して `channel_form_create` を一度だけ呼び出します。ネイティブフォームはこの呼び出しで公開されるため、別のメッセージを送らないでください。送信内容は回答者とともに、元の会話で担当 Agent に戻ります。項目には text、multiline、select を使えます。Discord のフォームは最大 5 項目です。
+
+既存の Feishu/Lark アプリでは、長時間接続を使う **Card action trigger**（`card.action.trigger`）コールバックを有効にし、アプリ設定を公開してください。Discord は既存の Bot Gateway を使います。Interactions Endpoint URL は設定しないでください。
+
 <h2 id="verify">メッセージと進捗表示を確認する</h2>
 
 関連付けと設定を再確認します。許可されたメッセージで受信、Agent 完了、元の会話の返信、配信記録を確認します。提供元の受け付けだけでは最終配信を証明できません。
