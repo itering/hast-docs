@@ -37,6 +37,12 @@ Feishu/Lark 回复规则中的附加条件仅适用于未 @机器人的群消息
 如果执行时报告 Workspace 权限不足，应按[客户端指南](aip-agent-client#identity)
 检查 Agent 访问概览和来源授权。管理修复由获授权用户完成，托管 Assistant 不得自行提权。
 
+<h2 id="native-forms">发布 Feishu、Lark 或 Discord 原生表单</h2>
+
+明确需要表单时，使用 `channel_form_create` 一次性提交消息、按钮、字段和处理答复的说明。此调用会发布原生表单，不要再发送第二条消息。提交内容会连同提交者信息返回原对话中的指定 Agent。字段可用 text、multiline 或 select；Discord 表单最多支持 5 个字段。
+
+对于已有 Feishu/Lark 应用，请启用使用长连接的 **Card action trigger**（`card.action.trigger`）回调，并发布应用配置。Discord 使用现有 Bot Gateway；不要配置 Interactions Endpoint URL。
+
 <h2 id="verify">验证消息与反馈</h2>
 
 回读 Agent 关联和安装状态。用已授权消息验证入站、Agent 完成、原会话中的回复及送达记录。提供方接收请求不等于最终送达。
