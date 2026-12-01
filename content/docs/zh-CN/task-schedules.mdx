@@ -46,10 +46,16 @@
 
 <h2 id="preconditions">可选 Python 前置条件</h2>
 
-定时任务可以在启动 Agent 前执行只读 Python 检查。脚本从标准输入读取包含时间表 ID、运行时间和触发来源的 JSON，最后一行输出 JSON 决定是否运行。
+时间触发的任务可以在启动 Agent 前执行 Python 前置脚本，选择**运行一次**也会执行。脚本使用本次定时运行的权限。
+
+- 用 `hast-helper tool list` 查看可用工具及其输入结构，再用 `hast-helper tool call <name> [json-arguments]` 调用获准使用的工具。
+- 用 `$TASK_AGENT_RUNTIME_LOCAL_URL/proxy/https://host/path` 通过已配置的 HTTP 代理发送请求。
+- 独立 AIP Task 可通过 `HAST_AIP_API_BASE_URL` 调用获准的 REST API，访问 MCP 时在该地址后加 `/mcp`。两者都使用运行时提供的 `HAST_AIP_API_TOKEN` 作为 Bearer 令牌。
+
+脚本从标准输入读取 JSON，其中包含 `schedule_id`、`run_at` 和 `trigger`（`time` 或 `manual`）。在标准输出的最后一行打印 JSON 判定结果。
 
 - `{"run":true}` 启动 Agent。可用 `context` 向这次运行传入数据。
-- `{"run":false,"reason":"No changes"}` 跳过 Agent，并在运行历史中记录原因。
+- `{"run":false,"reason":"No changes"}` 跳过 Agent，并在运行历史中记录原因。脚本已经执行的变更仍然生效。
 - 脚本异常、超时或输出无效时，这次运行标记为失败。在历史中打开诊断信息，修正脚本或输入，再用**运行一次**验证。
 
 <h2 id="blocked-run">定时运行被阻止时</h2>
