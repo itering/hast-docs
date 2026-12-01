@@ -88,15 +88,20 @@
   background: var(--docs-bg);
 }
 .docs-brand {
-  font-size: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 14px;
   font-weight: 750;
-  letter-spacing: -1px;
   white-space: nowrap;
 }
-.docs-brand span {
-  color: var(--docs-accent);
-  font-size: 27px;
-  margin-right: 7px;
+.docs-brand img {
+  min-width: 0;
+  height: auto;
+}
+[data-theme="dark"] .docs-brand img {
+  filter: brightness(0) invert(1);
 }
 .docs-header nav {
   display: flex;
@@ -1064,9 +1069,6 @@
     height: 60px;
     padding: 0 18px;
     gap: 14px;
-  }
-  .docs-brand {
-    font-size: 21px;
   }
   .docs-header nav,
   .docs-header-cta {
