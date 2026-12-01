@@ -46,10 +46,16 @@
 
 <h2 id="preconditions">任意の Python 前提条件</h2>
 
-定時タスクでは、Agent を起動する前に読み取り専用の Python スクリプトで条件を確認できます。スクリプトはスケジュール ID、実行時刻、トリガーを標準入力から JSON で読み取り、出力の最終行に JSON で判定結果を返します。
+時刻トリガーを使うタスクでは、Agent を起動する前に Python スクリプトで条件を確認できます。**1 回実行**でも同じスクリプトが動き、定時実行に付与された権限が適用されます。
+
+- `hast-helper tool list` で利用可能なツールと入力スキーマを確認し、`hast-helper tool call <name> [json-arguments]` で許可されたツールを呼び出します。
+- 設定済みの HTTP プロキシ経由でリクエストを送るには、`$TASK_AGENT_RUNTIME_LOCAL_URL/proxy/https://host/path` を使います。
+- 独立した AIP タスクでは、許可された REST API の呼び出しに `HAST_AIP_API_BASE_URL` を使い、MCP の場合は末尾に `/mcp` を付けます。どちらもランタイムが提供する `HAST_AIP_API_TOKEN` を Bearer トークンとして使います。
+
+スクリプトは `schedule_id`、`run_at`、`trigger`（`time` または `manual`）を標準入力から JSON で読み取ります。標準出力の最終行に判定結果を JSON で出力します。
 
 - `{"run":true}` は Agent を起動します。`context` を追加すると実行にデータを渡せます。
-- `{"run":false,"reason":"No changes"}` は Agent の起動をスキップし、理由を実行履歴に記録します。
+- `{"run":false,"reason":"No changes"}` は Agent の起動をスキップし、理由を実行履歴に記録します。スクリプトがすでに行った変更はそのまま反映されます。
 - スクリプトのエラー、タイムアウト、無効な判定は実行履歴に失敗として記録されます。診断内容を確認し、スクリプトや入力を修正して **1 回実行** で確認します。
 
 <h2 id="blocked-run">スケジュールがブロックされた場合</h2>
