@@ -275,10 +275,13 @@ function Shell({
                 {menu ? <X size={19} /> : <Menu size={19} />}
               </button>
               <a className="docs-brand" href={href("overview")}>
-                <span>◈</span>hast
-                <span style={{ fontSize: 14, marginLeft: 8, letterSpacing: 0 }}>
-                  docs
-                </span>
+                <img
+                  src="/brand/hast-text.svg"
+                  alt="Hast"
+                  width={88}
+                  height={20}
+                />{" "}
+                <span>docs</span>
               </a>
               {headerExtras}
               <nav aria-label={t("主导航")}>
