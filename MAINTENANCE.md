@@ -7,6 +7,9 @@ product contracts, UI behavior, tests, and public schemas as evidence. A feature
 in source code is not evidence that the feature is available in production.
 Describe deployment availability only when the corresponding release is known.
 
+Document Agent workflows in the AIP guides. Keep the Hast Agent product
+introduction, but do not recreate the standalone Task Agent section or its pages.
+
 Private implementation access is read-only. Do not publish internal engineering
 notes or copy private source trees. Keep the evidence range in the PR body;
 retain detailed private source notes outside this repository.
