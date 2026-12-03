@@ -1,7 +1,7 @@
 {
   "overview": {
     "title": "Meet Hast",
-    "description": "Learn about Hast AIP, Hast Agent, Hast GTM, and delivery with the FDE team.",
+    "description": "Use Agents in Hast AIP, run marketing projects in Hast GTM, and work with the FDE team.",
     "toc": [
       {
         "id": "platform",
@@ -9,7 +9,7 @@
       },
       {
         "id": "products",
-        "title": "Two product modules"
+        "title": "Choose a product guide"
       },
       {
         "id": "fde",
@@ -27,7 +27,7 @@
   },
   "aip-overview": {
     "title": "About AIP",
-    "description": "Configure Agents and connect business systems using the FDE delivery workbench.",
+    "description": "Start a task in the AIP workspace, review the result, and configure an Agent with your own materials and tools.",
     "toc": [
       {
         "id": "uses",
@@ -87,7 +87,7 @@
       },
       {
         "id": "auto-model",
-        "title": "Choose Auto"
+        "title": "Choose a model with Hast Auto"
       },
       {
         "id": "assistant",

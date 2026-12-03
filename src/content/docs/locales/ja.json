@@ -1,7 +1,7 @@
 {
   "overview": {
     "title": "Hast について",
-    "description": "Hast AIP、Hast Agent、Hast GTM と、FDE チームによる導入支援を紹介します。",
+    "description": "Hast AIP での Agent の利用、Hast GTM でのマーケティング、FDE チームとの協業を紹介します。",
     "toc": [
       {
         "id": "platform",
@@ -9,7 +9,7 @@
       },
       {
         "id": "products",
-        "title": "2 つの製品モジュール"
+        "title": "製品ガイドを選ぶ"
       },
       {
         "id": "fde",
@@ -27,7 +27,7 @@
   },
   "aip-overview": {
     "title": "AIP の紹介",
-    "description": "FDE の導入ワークベンチで Agent を設定し、業務システムを接続します。",
+    "description": "AIP ワークスペースでタスクを開始して結果を確認し、自分の資料やツールを使う Agent を設定します。",
     "toc": [
       {
         "id": "uses",
@@ -87,7 +87,7 @@
       },
       {
         "id": "auto-model",
-        "title": "Auto を選ぶ"
+        "title": "Hast Auto でモデルを自動選択する"
       },
       {
         "id": "assistant",

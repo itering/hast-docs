@@ -1,4 +1,4 @@
-This example creates a requirements assistant that separates known facts from open questions. Start with text-only conversation before adding business tools.
+For a one-off task, open Assistant and paste meeting notes. Ask it to list decisions and action items, marking any missing owner or date as “To confirm.” Review the reply, then ask for a Markdown file in the same conversation and download it. For recurring work, follow the example below to create a requirements assistant that separates known facts from open questions. Test the conversation with plain text before adding business tools.
 
 <h2 id="prepare">Before you start</h2>
 
@@ -10,10 +10,10 @@ When the configuration assistant creates a new personal or internal Agent, leavi
 
 <Step title="Create and save" id="create" stepNumber={1}>
 
-1. Open the new Agent page from the list.
+1. Choose to create an Agent from the list and describe its purpose to the configuration assistant. If you use the manual form, enter the following details.
 2. Name it “Requirements assistant” and describe it as “Organize goals, constraints, and open questions.”
 3. Enter the system prompt below.
-4. Choose an available model and, when shown, a reasoning effort supported by it.
+4. Choose [Hast Auto](aip-agents#auto-model) or a specific model. If you select a model yourself, choose a reasoning level it supports as needed.
 5. Enable invocation. No business tools or secrets are needed for this example.
 6. Save and confirm that the detail page opens.
 

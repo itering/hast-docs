@@ -15,6 +15,10 @@ When a tool step fails, open its trace details to see the failed-step count and 
 
 <h2 id="check">Check results</h2>
 
+You can attach up to 5 nonempty files per message in personal Assistant and up to 10 in an Agent debug conversation. Each file can be up to 10 MiB. After uploading, explain how to use each file in your message. If the reply contains only text, ask for the file you need, for example, “Save the results as a CSV and give me a download link.”
+
+For material a saved task needs on future runs, open the task’s **Files**. Upload it as a run input or select **Use as run input** on an existing file for the next run. Files in an Agent’s **Files** can be reused across tasks. If paths match, the task file takes precedence. Download files from the relevant Agent or task. Existing meeting recordings are in the meeting Agent’s files. Save any copies you need before deleting a file.
+
 | Check | Example |
 | --- | --- |
 | Complete input | Ask for a missing order number instead of inventing one |
@@ -37,7 +41,7 @@ Before assigning work that refers to a file or protected source, review the file
 
 <h2 id="stop">Stop and reconnect</h2>
 
-Use Stop to interrupt execution. Disconnecting the event stream or closing the page does not stop the run.
+Use Stop to interrupt execution. A run can continue if you disconnect or close the page. Return to the original conversation and check its status before retrying to avoid running the same work twice. After stopping, check any changes already written to external systems in those systems.
 
 After disconnection, reconnect from the last read event position. Debug session state is held in the current page; record session identifiers and errors before leaving if needed for investigation.
 
@@ -46,6 +50,8 @@ After disconnection, reconnect from the last read event position. Debug session 
 If a conversation's execution access changes, your message is kept. Start a new conversation to run with your current permissions.
 
 If changes are missing, confirm you saved and selected the correct Agent. If calls are rejected, check its enabled state. For tool authentication failures, check secrets and bindings. For missing sources, verify indexing and selection in the Agent configuration.
+
+When contacting support, include the time and time zone, your current Profile, the task or session ID, the error message, and the result you expected. Omit API keys and invocation URLs containing credentials.
 
 <h2 id="run-report">Open the Agent run report</h2>
 
