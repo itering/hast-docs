@@ -21,13 +21,6 @@ import Page8, { docsSearchText as Search8 } from "../../../content/docs/ja/aip-m
 import Page9, { docsSearchText as Search9 } from "../../../content/docs/ja/aip-debug.mdx";
 import Page10, { docsSearchText as Search10 } from "../../../content/docs/ja/aip-config-transfer.mdx";
 import Page11, { docsSearchText as Search11 } from "../../../content/docs/ja/aip-api.mdx";
-import Page12, { docsSearchText as Search12 } from "../../../content/docs/ja/task-overview.mdx";
-import Page13, { docsSearchText as Search13 } from "../../../content/docs/ja/task-quickstart.mdx";
-import Page14, { docsSearchText as Search14 } from "../../../content/docs/ja/task-conversations.mdx";
-import Page15, { docsSearchText as Search15 } from "../../../content/docs/ja/task-files.mdx";
-import Page16, { docsSearchText as Search16 } from "../../../content/docs/ja/task-capabilities.mdx";
-import Page17, { docsSearchText as Search17 } from "../../../content/docs/ja/task-schedules.mdx";
-import Page18, { docsSearchText as Search18 } from "../../../content/docs/ja/task-troubleshooting.mdx";
 import Page19, { docsSearchText as Search19 } from "../../../content/docs/ja/aip-api-quickstart.mdx";
 import Page20, { docsSearchText as Search20 } from "../../../content/docs/ja/aip-api-events.mdx";
 import Page21, { docsSearchText as Search21 } from "../../../content/docs/ja/aip-api-reference.mdx";
@@ -70,13 +63,6 @@ export const docsContent = {
   "aip-config-transfer": Page10,
   "aip-api": Page11,
   "mcp": MCPPage,
-  "task-overview": Page12,
-  "task-quickstart": Page13,
-  "task-conversations": Page14,
-  "task-files": Page15,
-  "task-capabilities": Page16,
-  "task-schedules": Page17,
-  "task-troubleshooting": Page18,
   "aip-api-quickstart": Page19,
   "aip-api-events": Page20,
   "aip-api-reference": Page21,
@@ -120,13 +106,6 @@ export const docsSearchIndex: Record<string, string> = {
   "aip-config-transfer": Search10,
   "aip-api": Search11,
   "mcp": MCPSearch,
-  "task-overview": Search12,
-  "task-quickstart": Search13,
-  "task-conversations": Search14,
-  "task-files": Search15,
-  "task-capabilities": Search16,
-  "task-schedules": Search17,
-  "task-troubleshooting": Search18,
   "aip-api-quickstart": Search19,
   "aip-api-events": Search20,
   "aip-api-reference": Search21,

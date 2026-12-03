@@ -47,8 +47,10 @@ describe("localized documentation routes", () => {
     await expect(DocsPage({ params: Promise.resolve({ locale: "en", slug: "missing" }) })).rejects.toThrow("not-found");
   });
 
-  it.each(LOCALES)("preserves %s legacy API links in hosting redirects", async (locale) => {
+  it.each(LOCALES)("redirects retired %s pages without publishing them", (locale) => {
+    const routes = generateStaticParams().filter((route) => route.locale === locale).map((route) => route.slug);
     for (const [slug, destination] of Object.entries(docsRedirects)) {
+      expect(routes).not.toContain(slug);
       expect(docsPages.some((page) => page.slug === destination.split("#")[0])).toBe(true);
       expect(hosting.redirects).toContainEqual({
         source: `/:locale(en|ja|zh-CN)/docs/${slug}`,

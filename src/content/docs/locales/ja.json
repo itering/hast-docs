@@ -86,6 +86,10 @@
         "title": "設定を編集"
       },
       {
+        "id": "auto-model",
+        "title": "Auto を選ぶ"
+      },
+      {
         "id": "assistant",
         "title": "設定アシスタントを使う"
       },
@@ -238,168 +242,6 @@
       {
         "id": "export",
         "title": "エクスポートと引き継ぎ"
-      }
-    ]
-  },
-  "task-overview": {
-    "title": "Task Agent の紹介",
-    "description": "計画から実行、成果物まで、ツール・ファイル・継続的な文脈を使って作業を進めます。",
-    "toc": [
-      {
-        "id": "uses",
-        "title": "適した作業"
-      },
-      {
-        "id": "workspace",
-        "title": "同じワークスペースで継続"
-      },
-      {
-        "id": "continuity",
-        "title": "背景の再利用と定期作業"
-      },
-      {
-        "id": "workflow",
-        "title": "タスクの流れ"
-      },
-      {
-        "id": "api",
-        "title": "プログラムからの利用"
-      },
-      {
-        "id": "next",
-        "title": "利用を始める"
-      }
-    ]
-  },
-  "task-quickstart": {
-    "title": "最初のタスクを完了",
-    "description": "依頼を送信し、進捗を確認して、最終成果物を検証します。",
-    "toc": [
-      {
-        "id": "prepare",
-        "title": "資料を準備"
-      },
-      {
-        "id": "prompt",
-        "title": "タスクを送信"
-      },
-      {
-        "id": "plan",
-        "title": "進捗を確認"
-      },
-      {
-        "id": "result",
-        "title": "確認とダウンロード"
-      }
-    ]
-  },
-  "task-conversations": {
-    "title": "タスクの実行と会話の管理",
-    "description": "要件の補足、実行の停止、会話履歴の管理を行います。",
-    "toc": [
-      {
-        "id": "request",
-        "title": "要件を明確にする"
-      },
-      {
-        "id": "execute",
-        "title": "実行過程を確認"
-      },
-      {
-        "id": "stop",
-        "title": "停止と継続"
-      },
-      {
-        "id": "history",
-        "title": "履歴を管理"
-      }
-    ]
-  },
-  "task-files": {
-    "title": "ファイルのアップロード・閲覧・取得",
-    "description": "入力資料を渡し、タスクが作成した成果物を保存します。",
-    "toc": [
-      {
-        "id": "upload",
-        "title": "入力ファイルをアップロード"
-      },
-      {
-        "id": "view",
-        "title": "生成ファイルを閲覧"
-      },
-      {
-        "id": "download",
-        "title": "結果を取得"
-      },
-      {
-        "id": "delete",
-        "title": "ファイルを削除"
-      }
-    ]
-  },
-  "task-capabilities": {
-    "title": "アプリ接続と機能設定",
-    "description": "外部アプリを認証し、タスク間で使う背景情報を管理します。",
-    "toc": [
-      {
-        "id": "auto-model",
-        "title": "Auto を選ぶ"
-      },
-      {
-        "id": "connect",
-        "title": "外部アプリを接続"
-      },
-      {
-        "id": "memory",
-        "title": "長期メモリを保存"
-      },
-      {
-        "id": "methods",
-        "title": "製品内のスキル管理"
-      },
-      {
-        "id": "port-sharing",
-        "title": "一時的な Web プレビューを共有"
-      },
-      {
-        "id": "account",
-        "title": "自分の Codex アカウントを接続"
-      }
-    ]
-  },
-  "task-schedules": {
-    "title": "定期タスクの作成",
-    "description": "周期とタイムゾーンを設定し、各実行の結果を確認します。",
-    "toc": [
-      {
-        "id": "create",
-        "title": "スケジュールを作成"
-      },
-      {
-        "id": "cron",
-        "title": "カスタム Cron"
-      },
-      {
-        "id": "runs",
-        "title": "結果を確認"
-      },
-      {
-        "id": "pause",
-        "title": "一時停止・再開・削除"
-      }
-    ]
-  },
-  "task-troubleshooting": {
-    "title": "Task Agent のトラブルシューティング",
-    "description": "権限、接続、タスク状態、ファイルを確認します。",
-    "toc": [
-      {
-        "id": "questions",
-        "title": "よくある質問"
-      },
-      {
-        "id": "support",
-        "title": "問い合わせに含める情報"
       }
     ]
   },

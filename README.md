@@ -1,6 +1,6 @@
 # Hast Docs
 
-Public product documentation for Hast AIP, Task Agent, GTM, and accounts.
+Public product documentation for Hast AIP, Hast GTM, and accounts.
 The repository owns the documentation content, its UI, images, and public API
 snapshot. It has no dependency on a private repository or a running Hast backend.
 

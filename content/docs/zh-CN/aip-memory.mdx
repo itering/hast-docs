@@ -8,7 +8,7 @@
 | --- | --- |
 | `self` | 当前 Agent 自己的记忆 |
 | `webhook` | 当前 Profile 下各 Webhook 的记忆和共享记忆 |
-| `all` | 在 Webhook 范围之外，包含当前 Profile 的 Task Agent 记忆 |
+| `all` | 在 Webhook 范围之外，还包含当前 Profile 的通用记忆 |
 
 写入位置为 `self` 或 `shared`。共享写入需要读取范围为 `webhook` 或 `all`。把读取范围改为 `self` 时，表单也会把写入位置改为 `self`。
 
@@ -16,7 +16,7 @@
 
 <h2 id="manage">维护记忆条目</h2>
 
-打开记忆页面，按 Task Agent、Webhook 共享或具体 Agent 筛选。创建时填写名称和内容；例如保存客户希望使用的术语、报告格式或长期约束。
+打开记忆页面，按通用记忆、共享记忆或具体 Agent 筛选。创建时填写名称和内容，例如客户使用的术语、报告格式或长期约束。
 
 名称不超过 128 字，内容不能为空且不超过 256 KiB。同一归属中的名称应唯一。新 Agent 需要先保存，才能为它创建专属记忆。
 

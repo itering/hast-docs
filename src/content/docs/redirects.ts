@@ -1,4 +1,11 @@
 export const docsRedirects: Record<string, string> = {
+  "task-overview": "aip-agents",
+  "task-quickstart": "aip-quickstart",
+  "task-conversations": "aip-debug",
+  "task-files": "aip-debug#check",
+  "task-capabilities": "aip-agents",
+  "task-schedules": "aip-agents#directory-tasks",
+  "task-troubleshooting": "aip-debug#errors",
   "task-api-quickstart": "aip-api-quickstart",
   "task-api-events": "aip-api-events",
   "task-api-reference": "aip-api-reference",
