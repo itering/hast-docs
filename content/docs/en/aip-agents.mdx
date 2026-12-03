@@ -19,7 +19,15 @@ Retry if resource catalogs fail to load. Refreshing preserves the draft. Adding 
 
 If CRM or secrets are missing, use the matching “Manage in a new tab” link. Keep the Agent editor open, complete resource setup, return and refresh the CRM or secret list before selecting the new resource. Refresh reads resources without replacing the Agent name, purpose or advanced-setting draft. Closing or fully reloading the original tab can still lose unsaved content.
 
-If you are unsure which model to choose, use Auto. See [Choose Auto](task-capabilities#auto-model) for candidates, the default, and billing behavior.
+If you are unsure which model to choose, use Auto. The model picker lists the models available in your workspace.
+
+<h2 id="auto-model">Choose Auto</h2>
+
+When Auto is available in your workspace, it selects a model and reasoning level when a new conversation first receives a user message, then reuses that choice for later messages. You can switch to a specific model manually.
+
+When original content is insufficient or automatic selection is temporarily unavailable, Auto uses the default model. Charges include classification usage and actual model usage within the current workspace's billing scope. Check current rates and allowances in the product; see [Usage and billing](billing).
+
+Auto chooses its reasoning level. When you choose a specific model, select only from that model's supported levels.
 
 <h2 id="assistant">Use the configuration assistant</h2>
 
@@ -51,6 +59,12 @@ Conversation-specific and revoked grants appear in the history. Agents with only
 <h2 id="directory-tasks">Find channels and Tasks in the Agent directory</h2>
 
 In the AIP workspace workbench, open an Agent row to see its associated channels and saved Tasks. Select a channel to open its settings. Use the Task action to create a Task for that Agent or open an existing Task. A saved manual Task is not a schedule; its directory status is **Saved**. Use the schedules view for automatic runs. A directory list can be partial when more than 100 Tasks exist, so follow its notice before treating a missing Task as absent.
+
+<h2 id="execution-overview">Review Workspace Task executions</h2>
+
+In the Workspace, open **Tasks → Activity → Execution overview**. The overview lists Tasks and their runs, including queued, running, completed, and unsuccessful states when recorded. Filter by status, open a Task to review its run history, then open a run for its details. The detail view can show the trigger, queued and execution times, result or recorded error, input and context, and recorded model or tool usage. Team runs can also show assignment and message activity.
+
+Use these details to check what happened and return to the original conversation or run. Usage and event information is shown only when recorded; missing or partial data is not proof that no activity occurred. The overview is limited to workspaces and Tasks visible to your account and does not grant additional access.
 
 <h2 id="related">Related tasks</h2>
 

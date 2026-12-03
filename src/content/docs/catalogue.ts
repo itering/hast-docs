@@ -7,7 +7,7 @@ export const docsPages: DocsPageInfo[] = [
   {
     "slug": "overview",
     "title": "认识 Hast",
-    "description": "了解 Hast AIP、Hast Agent、Hast GTM，以及 FDE 团队的交付方式。",
+    "description": "了解如何在 Hast AIP 中使用 Agent、通过 Hast GTM 开展营销，以及与 FDE 团队合作。",
     "group": "开始使用",
     "toc": [
       {
@@ -16,7 +16,7 @@ export const docsPages: DocsPageInfo[] = [
       },
       {
         "id": "products",
-        "title": "两个产品子模块"
+        "title": "选择产品指南"
       },
       {
         "id": "fde",
@@ -35,7 +35,7 @@ export const docsPages: DocsPageInfo[] = [
   {
     "slug": "aip-overview",
     "title": "AIP 产品介绍",
-    "description": "了解 FDE 交付平台的定位，以及 Agent 工作台如何支持业务接入。",
+    "description": "在 Hast AIP 工作区发起任务、查看结果，并用自己的资料和工具配置 Agent。",
     "group": "AIP",
     "toc": [
       {
@@ -97,6 +97,10 @@ export const docsPages: DocsPageInfo[] = [
       {
         "id": "edit",
         "title": "编辑配置"
+      },
+      {
+        "id": "auto-model",
+        "title": "使用 Hast Auto 自动选择模型"
       },
       {
         "id": "assistant",
@@ -726,182 +730,6 @@ export const docsPages: DocsPageInfo[] = [
       {
         "id": "wechat-accounts",
         "title": "获取微信客服账号"
-      }
-    ]
-  },
-  {
-    "slug": "task-overview",
-    "title": "Task Agent 产品介绍",
-    "description": "了解 Hast Agent 如何规划、执行并交付任务，持续使用文件、工具与业务背景。",
-    "group": "Task Agent",
-    "toc": [
-      {
-        "id": "uses",
-        "title": "适合哪些工作"
-      },
-      {
-        "id": "workspace",
-        "title": "在同一个工作区中持续推进"
-      },
-      {
-        "id": "continuity",
-        "title": "复用背景与安排重复工作"
-      },
-      {
-        "id": "workflow",
-        "title": "一次任务如何完成"
-      },
-      {
-        "id": "api",
-        "title": "程序接入"
-      },
-      {
-        "id": "next",
-        "title": "开始使用"
-      }
-    ]
-  },
-  {
-    "slug": "task-quickstart",
-    "title": "完成第一个任务",
-    "description": "从需求描述开始，查看执行进展并检查最终结果。",
-    "group": "Task Agent",
-    "toc": [
-      {
-        "id": "prepare",
-        "title": "准备资料"
-      },
-      {
-        "id": "prompt",
-        "title": "提交任务"
-      },
-      {
-        "id": "plan",
-        "title": "查看执行进展"
-      },
-      {
-        "id": "result",
-        "title": "检查与下载"
-      }
-    ]
-  },
-  {
-    "slug": "task-conversations",
-    "title": "执行任务与管理对话",
-    "description": "补充要求，停止当前执行，并管理历史对话。",
-    "group": "Task Agent",
-    "toc": [
-      {
-        "id": "request",
-        "title": "写清任务要求"
-      },
-      {
-        "id": "execute",
-        "title": "查看执行过程"
-      },
-      {
-        "id": "stop",
-        "title": "停止与继续"
-      },
-      {
-        "id": "history",
-        "title": "管理历史对话"
-      }
-    ]
-  },
-  {
-    "slug": "task-files",
-    "title": "上传、查看与下载文件",
-    "description": "为任务提供输入资料，并保存执行产物。",
-    "group": "Task Agent",
-    "toc": [
-      {
-        "id": "upload",
-        "title": "上传输入文件"
-      },
-      {
-        "id": "view",
-        "title": "查看生成文件"
-      },
-      {
-        "id": "download",
-        "title": "下载结果"
-      },
-      {
-        "id": "delete",
-        "title": "删除文件"
-      }
-    ]
-  },
-  {
-    "slug": "task-capabilities",
-    "title": "连接器与设置能力",
-    "description": "授权外部应用，并维护任务需要的长期上下文。",
-    "group": "Task Agent",
-    "toc": [
-      {
-        "id": "auto-model",
-        "title": "选择 Auto 模型"
-      },
-      {
-        "id": "connect",
-        "title": "连接外部应用"
-      },
-      {
-        "id": "memory",
-        "title": "保存长期记忆"
-      },
-      {
-        "id": "methods",
-        "title": "使用产品内的技能"
-      },
-      {
-        "id": "port-sharing",
-        "title": "分享临时网页预览"
-      },
-      {
-        "id": "account",
-        "title": "连接自己的 Codex 账号"
-      }
-    ]
-  },
-  {
-    "slug": "task-schedules",
-    "title": "创建定时任务",
-    "description": "配置周期、时区和任务要求，查看每次运行结果。",
-    "group": "Task Agent",
-    "toc": [
-      {
-        "id": "create",
-        "title": "创建时间表"
-      },
-      {
-        "id": "cron",
-        "title": "自定义 Cron"
-      },
-      {
-        "id": "runs",
-        "title": "查看运行结果"
-      },
-      {
-        "id": "pause",
-        "title": "暂停、恢复和删除"
-      }
-    ]
-  },
-  {
-    "slug": "task-troubleshooting",
-    "title": "Task Agent 常见问题",
-    "description": "按当前状态检查权限、连接、任务和文件。",
-    "group": "Task Agent",
-    "toc": [
-      {
-        "id": "questions",
-        "title": "常见问题"
-      },
-      {
-        "id": "support",
-        "title": "提交问题时提供什么"
       }
     ]
   },

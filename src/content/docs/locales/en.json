@@ -86,6 +86,10 @@
         "title": "Edit configuration"
       },
       {
+        "id": "auto-model",
+        "title": "Choose Auto"
+      },
+      {
         "id": "assistant",
         "title": "Use the configuration assistant"
       },
@@ -238,168 +242,6 @@
       {
         "id": "export",
         "title": "Export and hand over"
-      }
-    ]
-  },
-  "task-overview": {
-    "title": "About Task Agent",
-    "description": "Plan, execute, and deliver complete tasks with tools, files, and lasting context.",
-    "toc": [
-      {
-        "id": "uses",
-        "title": "Suitable tasks"
-      },
-      {
-        "id": "workspace",
-        "title": "Continue in the same workspace"
-      },
-      {
-        "id": "continuity",
-        "title": "Reuse context and schedule recurring work"
-      },
-      {
-        "id": "workflow",
-        "title": "Complete a task"
-      },
-      {
-        "id": "api",
-        "title": "Programmatic access"
-      },
-      {
-        "id": "next",
-        "title": "Get started"
-      }
-    ]
-  },
-  "task-quickstart": {
-    "title": "Complete your first task",
-    "description": "Submit a request, check progress, and inspect the final output.",
-    "toc": [
-      {
-        "id": "prepare",
-        "title": "Prepare input"
-      },
-      {
-        "id": "prompt",
-        "title": "Submit the task"
-      },
-      {
-        "id": "plan",
-        "title": "Check progress"
-      },
-      {
-        "id": "result",
-        "title": "Check and download"
-      }
-    ]
-  },
-  "task-conversations": {
-    "title": "Execute tasks and manage conversations",
-    "description": "Add instructions, stop execution, and manage conversation history.",
-    "toc": [
-      {
-        "id": "request",
-        "title": "State the requirements"
-      },
-      {
-        "id": "execute",
-        "title": "Check execution"
-      },
-      {
-        "id": "stop",
-        "title": "Stop and continue"
-      },
-      {
-        "id": "history",
-        "title": "Manage history"
-      }
-    ]
-  },
-  "task-files": {
-    "title": "Upload, view, and download files",
-    "description": "Provide inputs and keep the files created by your tasks.",
-    "toc": [
-      {
-        "id": "upload",
-        "title": "Upload inputs"
-      },
-      {
-        "id": "view",
-        "title": "View generated files"
-      },
-      {
-        "id": "download",
-        "title": "Download results"
-      },
-      {
-        "id": "delete",
-        "title": "Delete files"
-      }
-    ]
-  },
-  "task-capabilities": {
-    "title": "Connect apps and configure capabilities",
-    "description": "Authorize external apps and maintain context across tasks.",
-    "toc": [
-      {
-        "id": "auto-model",
-        "title": "Choose Auto"
-      },
-      {
-        "id": "connect",
-        "title": "Connect external apps"
-      },
-      {
-        "id": "memory",
-        "title": "Save long-term memory"
-      },
-      {
-        "id": "methods",
-        "title": "Use built-in skill management"
-      },
-      {
-        "id": "port-sharing",
-        "title": "Share a temporary web preview"
-      },
-      {
-        "id": "account",
-        "title": "Connect your Codex account"
-      }
-    ]
-  },
-  "task-schedules": {
-    "title": "Create scheduled tasks",
-    "description": "Set recurrence and timezone, then inspect each run's result.",
-    "toc": [
-      {
-        "id": "create",
-        "title": "Create a schedule"
-      },
-      {
-        "id": "cron",
-        "title": "Custom Cron"
-      },
-      {
-        "id": "runs",
-        "title": "Inspect results"
-      },
-      {
-        "id": "pause",
-        "title": "Pause, resume, and delete"
-      }
-    ]
-  },
-  "task-troubleshooting": {
-    "title": "Task Agent troubleshooting",
-    "description": "Check access, connections, task state, and files.",
-    "toc": [
-      {
-        "id": "questions",
-        "title": "Common questions"
-      },
-      {
-        "id": "support",
-        "title": "What to include in a report"
       }
     ]
   },

@@ -34,6 +34,24 @@ In debugging, ask “Check the status of order DEMO-001.” Replace the example 
 
 Set host rules and headers for the business requirement. Reference secrets instead of pasting real tokens into prompts. Verify host scope so one system's authentication headers are not sent elsewhere.
 
+<h2 id="port-sharing">Share a temporary web preview</h2>
+
+In deployments with temporary port sharing enabled, ask the Agent to share a web page or API running in its sandbox. HTTP, WebSocket, and SSE are supported. For example: “Start this project's web server and share a link for five minutes.” The service must be running before the link is created.
+
+Anyone holding the complete link can access the service without signing in to Hast. Open the full link, including the part after `#`, and share it only with the intended recipients. Opening it does not keep the sandbox running or wake a paused sandbox.
+
+The lifetime must be specified when creating a link and cannot exceed ten minutes. Expiry, revocation, sandbox pause, idle reclamation, or restart permanently invalidates the link. Resuming does not restore it; ask the Agent to start the service again if needed and create a new link.
+
+An Agent using Helper inside the sandbox can create, inspect, and revoke links with:
+
+```sh
+hast-helper port-forward create '{"port":3000,"ttl_seconds":300}'
+hast-helper port-forward list '{}'
+hast-helper port-forward revoke '{"id":"<forward-id>"}'
+```
+
+`ttl_seconds` is required and must be an integer from 1 through 600. Use the returned `result.url` unchanged. Internal runtime and browser-control ports cannot be shared. If the command reports that sharing is unavailable or denied, ask the deployment operator or Agent owner to check whether the feature and required permissions are enabled.
+
 <h2 id="troubleshoot">When calls fail</h2>
 
 Inspect the debug tool error, then check the URL, input schema, headers, and secret bindings. Apply in the tool dialog only updates the draft; save the Agent afterward.

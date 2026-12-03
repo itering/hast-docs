@@ -4,7 +4,7 @@
 
 使用客户端的网页读取工具直接阅读 Docs。MCP 服务器会提供对应环境的文档地址。旧的 `hast://guides/*` 和 `get_guides_topic` 只返回迁移链接，不再包含指南正文。客户端不能读网页时，应说明限制并向用户提供链接，保持现有权限。
 
-已保存的 AIP Agent 在 API 中对应 Webhook（`hook_id`）；Task Agent session 是一次对话。渠道负责接收消息，Connector 负责授权工具。连接 Slack Connector 不会同时创建 Slack 消息渠道。
+已保存的 AIP Agent 在 API 中对应 Webhook（`hook_id`），一个任务会话对应一次对话。渠道负责接收消息，Connector 负责授权工具。连接 Slack Connector 不会同时创建 Slack 消息渠道。
 
 <h2 id="identity">身份和权限</h2>
 

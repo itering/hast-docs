@@ -7,8 +7,19 @@ product contracts, UI behavior, tests, and public schemas as evidence. A feature
 in source code is not evidence that the feature is available in production.
 Describe deployment availability only when the corresponding release is known.
 
-Document Agent workflows in the AIP guides. Keep the Hast Agent product
-introduction, but do not recreate the standalone Task Agent section or its pages.
+Use Hast AIP as the product name. Keep action labels such as “Build an Agent”
+when they describe what the user does.
+
+Choose the guide by where the user performs the action in Hast AIP. Maintain
+Hast Auto model selection and scheduled tasks in the existing `aip-agents`
+guide. A `task-agent` or `task_agent` name in code or an API path does not
+establish a public product or navigation group. Preserve literal API paths in
+examples. Do not generate a standalone Hast Agent introduction or recreate the
+Task Agent group or its pages in any locale.
+
+When retiring a Task Agent guide, check each workflow against its current AIP entry point.
+Move supported instructions into the corresponding AIP section, update inbound
+links and keep retired page URLs redirecting to the relevant guides.
 
 Private implementation access is read-only. Do not publish internal engineering
 notes or copy private source trees. Keep the evidence range in the PR body;

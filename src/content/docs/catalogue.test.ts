@@ -82,7 +82,7 @@ describe.each([
   ["ja", "Profile API キー", /Profile (?:API key|key|キー)|ワークスペース API キー/],
 ] as const)("%s API key terminology", (locale, name, obsolete) => {
   it("matches the creation option across the API and MCP guides", () => {
-    for (const slug of ["aip-api-quickstart", "aip-api-events", "aip-api-reference", "mcp", "task-files", "task-overview"]) {
+    for (const slug of ["aip-api-quickstart", "aip-api-events", "aip-api-reference", "mcp"]) {
       const body = source(slug, locale);
       expect(body, slug).toContain(name);
       expect(body, slug).not.toMatch(obsolete);

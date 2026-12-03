@@ -4,7 +4,7 @@
 
 クライアントの Web 読み取り機能で Docs を直接読みます。MCP サーバーは環境に対応する Docs URL を案内します。従来の `hast://guides/*` と `get_guides_topic` は移行リンクだけを返し、本文を保持しません。Web を読めない場合は、その制限と URL をユーザーに伝え、既存の権限を維持します。
 
-保存した AIP Agent は API では Webhook（`hook_id`）です。Task Agent session は会話です。チャネルはメッセージを受信し、Connector はツールを認可します。Slack Connector を接続しても Slack メッセージチャネルは作成されません。
+保存した AIP Agent は API では Webhook（`hook_id`）です。タスクセッションは一つの会話に対応します。チャネルはメッセージを受信し、Connector はツールを認可します。Slack Connector を接続しても Slack メッセージチャネルは作成されません。
 
 <h2 id="identity">ID と権限</h2>
 
