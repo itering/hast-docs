@@ -19,15 +19,13 @@ Retry if resource catalogs fail to load. Refreshing preserves the draft. Adding 
 
 If CRM or secrets are missing, use the matching “Manage in a new tab” link. Keep the Agent editor open, complete resource setup, return and refresh the CRM or secret list before selecting the new resource. Refresh reads resources without replacing the Agent name, purpose or advanced-setting draft. Closing or fully reloading the original tab can still lose unsaved content.
 
-If you are unsure which model to choose, use Auto. The model picker lists the models available in your workspace.
+<h2 id="auto-model">Choose a model with Hast Auto</h2>
 
-<h2 id="auto-model">Choose Auto</h2>
+In the Agent’s model picker, choose **Auto** from Hast, save, and start a new conversation. On the first user message, Hast Auto picks a model and reasoning level for the task. Later messages in that conversation use the same choice. To use a specific model, select it, save, and test it in a new conversation.
 
-When Auto is available in your workspace, it selects a model and reasoning level when a new conversation first receives a user message, then reuses that choice for later messages. You can switch to a specific model manually.
+With Auto selected, you can see your workspace’s candidate models and the one marked as the default. Auto uses the default if the message gives too little information or selection is temporarily unavailable. For a manually selected model, the available reasoning levels depend on that model. Charges cover both automatic selection and the model call. See [Usage and billing](billing#usage).
 
-When original content is insufficient or automatic selection is temporarily unavailable, Auto uses the default model. Charges include classification usage and actual model usage within the current workspace's billing scope. Check current rates and allowances in the product; see [Usage and billing](billing).
-
-Auto chooses its reasoning level. When you choose a specific model, select only from that model's supported levels.
+To use your own model account, check that you have access to an active model connection in this workspace, then choose a model supported by that connection. Account connections, plan permissions, and Hast Auto are separate settings.
 
 <h2 id="assistant">Use the configuration assistant</h2>
 
@@ -58,9 +56,19 @@ Conversation-specific and revoked grants appear in the history. Agents with only
 
 <h2 id="directory-tasks">Find channels and Tasks in the Agent directory</h2>
 
-In the AIP workspace workbench, open an Agent row to see its associated channels and saved Tasks. Select a channel to open its settings. Use the Task action to create a Task for that Agent or open an existing Task. A saved manual Task is not a schedule; its directory status is **Saved**. Use the schedules view for automatic runs. A directory list can be partial when more than 100 Tasks exist, so follow its notice before treating a missing Task as absent.
+In the AIP workbench, expand an Agent row to see its channels and saved tasks. Select a channel to open its settings, or open or create a task for that Agent. At 100 tasks, the directory may show a partial list. Check the notice on the page. For one-off work, use an Assistant conversation. To run the work again later, save it in **Tasks** and choose a trigger.
+
+- **Manual** — The directory marks the task **Saved**. Saving does not start it. Select **Run once** when ready.
+- **Time** — Set a one-time or recurring run. For a custom schedule, enter a five-field cron expression. For example, `0 9 * * 1` runs every Monday at 09:00 in the selected time zone. Check the time zone and next run. Pausing stops future automatic runs. Check the next run again after resuming. Members with read-only access can view the schedule.
+- **Webhook** — An external event triggers the task. When retrying the same event through the API, reuse its `request_id`. You can include an optional `payload`. If the task groups events by a field, supply the configured field. See the [AIP API reference](aip-api-reference) for endpoints and permissions.
+
+Time-triggered tasks support an optional Python precondition script. On its last line, print `{"run":true}` to start the Agent or `{"run":false,"reason":"No new material"}` to skip this run. An exception, timeout, or invalid output appears as a failure in run history. Fix the script and select **Run once** to test it. If history reports that execution access was revoked, review the task’s permissions and save before running it again.
+
+Select a run in task history to inspect its result, errors, and delivery status. For a Team task, select **Open original conversation** to follow up. For a single-Agent task, select **Ask Assistant** when available. After changing Team membership, edit and save the assignment on an existing task for the new assignment to apply to future runs.
 
 <h2 id="execution-overview">Review Workspace Task executions</h2>
+
+To review work across an organization, open **Tasks → Activity → Organization task overview**. Choose a workspace or task you can access to see its activity and history.
 
 In the Workspace, open **Tasks → Activity → Execution overview**. The overview lists Tasks and their runs, including queued, running, completed, and unsuccessful states when recorded. Filter by status, open a Task to review its run history, then open a run for its details. The detail view can show the trigger, queued and execution times, result or recorded error, input and context, and recorded model or tool usage. Team runs can also show assignment and message activity.
 
@@ -71,3 +79,5 @@ Use these details to check what happened and return to the original conversation
 - [Debug an Agent](aip-debug)
 - [Import, export, and copy](aip-config-transfer)
 - [Connect business tools](aip-tools)
+- [Authorize external apps](aip-connectors), [manage Skills](aip-skills), and [configure long-term memory](aip-memory)
+- [Share a temporary web preview from a sandbox](aip-tools#port-sharing)
