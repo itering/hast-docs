@@ -28,6 +28,10 @@ Connector は外部アプリのツールを認可し、メッセージチャネ�
 
 権限カードでは、個別の申請ツールまたは許可済みツールが 5 件を超えると、一覧が要約表示になります。**すべて表示**を選ぶとツール名の一覧を展開でき、**折りたたむ**を選ぶと元に戻せます。この操作は一覧の表示切り替えのみで、許可は変更しません。
 
+<h2 id="github-app">GitHub Organization を接続する</h2>
+
+AIP Workspace 管理者は **Connected apps** を開き、**GitHub App** を選択できます。GitHub アカウントを認可して既存の Organization インストールを確認し、接続する Organization を選んで確定します。選択する各 Organization の管理者である必要があります。新しい Organization を接続するには **Install on GitHub** を選択し、GitHub 上でインストールを完了してから、開始した Workspace に戻って接続を完了します。インストール時に対象リポジトリを選択してください。Organization ごとに接続とリポジトリの範囲が分かれます。Agent の許可を維持するには、同じ Workspace で再接続してください。Agent の設定で、必要な Organization 接続とツールへのアクセスを許可します。
+
 <h2 id="disconnect">アカウントを更新・切断する</h2>
 
 状態やメタデータを変更する前に `/connectors/accounts/{id}` を読みます。変更は提供元 ID の交換や同意を行いません。別の外部アカウントには新しい認可を使います。
