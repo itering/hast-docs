@@ -32,6 +32,8 @@ Connector 授权外部应用工具，不会创建消息渠道。AIP Connections 
 
 AIP Workspace 管理员可以打开 **Connected apps** 并选择 **GitHub App**。授权 GitHub 账号以查找已有的 Organization 安装，然后选择要连接的 Organization 并确认。你必须是每个所选 Organization 的管理员。若要连接新的 Organization，请选择 **Install on GitHub**，在 GitHub 完成安装后，返回发起流程的 Workspace 完成连接。安装时请选择目标仓库。每个 Organization 都有独立的连接和仓库范围；要保留 Agent 授权，请在同一 Workspace 中重新连接。在 Agent 设置中授予其所需 Organization 连接和工具的访问权限。
 
+若只连接一个仓库，请在 GitHub App 连接项中展开**连接单个仓库**，输入完整的 `organization/repository` 名称。你的 GitHub 账号必须是该仓库管理员，且 Hast App 已在 GitHub 获准访问该仓库。继续完成 GitHub 授权；返回 AIP 后，只有在确认 App 安装和仓库管理员权限后连接才会完成。请在发起连接的同一 Workspace 中完成流程。此连接仅限该仓库且为只读；之后仅向 Agent 授予所需工具的访问权限.
+
 <h2 id="disconnect">维护或断开账号</h2>
 
 修改支持的状态或元数据前，读取 `/connectors/accounts/{id}`。这类更新不能替换提供方身份或建立授权；要连接其他外部账号，应重新完成授权。
