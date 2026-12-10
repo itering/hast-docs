@@ -32,6 +32,8 @@ Connector は外部アプリのツールを認可し、メッセージチャネ�
 
 AIP Workspace 管理者は **Connected apps** を開き、**GitHub App** を選択できます。GitHub アカウントを認可して既存の Organization インストールを確認し、接続する Organization を選んで確定します。選択する各 Organization の管理者である必要があります。新しい Organization を接続するには **Install on GitHub** を選択し、GitHub 上でインストールを完了してから、開始した Workspace に戻って接続を完了します。インストール時に対象リポジトリを選択してください。Organization ごとに接続とリポジトリの範囲が分かれます。Agent の許可を維持するには、同じ Workspace で再接続してください。Agent の設定で、必要な Organization 接続とツールへのアクセスを許可します。
 
+単一リポジトリだけを接続するには、GitHub App 接続の **リポジトリを接続** を展開し、`organization/repository` 形式で完全な名前を入力します。GitHub アカウントにはそのリポジトリの管理者権限が必要で、GitHub 上で Hast App がすでにアクセス可能である必要があります。GitHub の認可を進めます。GitHub から戻った後、App のインストールとリポジトリ管理者権限が確認された場合にのみ接続が完了します。開始した同じ Workspace で最後まで完了してください。この接続は指定した 1 つのリポジトリに限定され、読み取り専用です。その後、Agent にこの接続と必要なツールへのアクセスを許可します。
+
 <h2 id="disconnect">アカウントを更新・切断する</h2>
 
 状態やメタデータを変更する前に `/connectors/accounts/{id}` を読みます。変更は提供元 ID の交換や同意を行いません。別の外部アカウントには新しい認可を使います。

@@ -32,6 +32,8 @@ On permission cards, a summary appears when more than five individual tools are 
 
 An AIP Workspace administrator can open **Connected apps** and choose **GitHub App**. Authorize the GitHub account to find its existing organization installations, select the organizations to connect, and confirm. You must be an administrator of each selected organization. To connect a new organization, choose **Install on GitHub**, complete the installation there, then finish the connection in the Workspace that started it. Choose the repositories during installation. Each organization has its own connection and repository scope; reconnect it in the same Workspace to keep its Agent grants. In the Agent's settings, grant access to the organization connection and tools the Agent needs.
 
+To connect just one repository, expand **Connect a repository** in the GitHub App connection and enter its full `organization/repository` name. Your GitHub account must be an administrator of that repository, and the Hast App must already have access to it on GitHub. Continue through GitHub authorization; after GitHub returns, the connection is completed only if the App installation and your repository-admin access are verified. Finish in the same Workspace where you started. This connection is limited to that repository and is read-only. Then grant an Agent access to this connection and only the tools it needs.
+
 <h2 id="disconnect">Maintain or disconnect an account</h2>
 
 Read `/connectors/accounts/{id}` before changing supported status or metadata. Those updates cannot replace the provider identity or create consent; use a new authorization to connect a different external account.
