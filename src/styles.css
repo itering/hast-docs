@@ -367,6 +367,14 @@
   height: auto;
   border-radius: 12px;
 }
+.docs-prose .docs-video {
+  display: block;
+  width: 100%;
+  min-height: 200px;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 12px;
+}
 .docs-heading-anchor {
   color: inherit !important;
   text-decoration: none !important;

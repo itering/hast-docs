@@ -37,6 +37,7 @@ import Page31, { docsSearchText as Search31 } from "../../../content/docs/ja/gtm
 import Page32, { docsSearchText as Search32 } from "../../../content/docs/ja/gtm-troubleshooting.mdx";
 import Page33, { docsSearchText as Search33 } from "../../../content/docs/ja/billing.mdx";
 import DesktopDownloadPage, { docsSearchText as DesktopDownloadSearch } from "../../../content/docs/ja/desktop-download.mdx";
+import ReleaseNotesPage, { docsSearchText as ReleaseNotesSearch } from "../../../content/docs/ja/release-notes.mdx";
 
 export const docsContent = {
   "aip-agent-client": AgentGuide0,
@@ -79,6 +80,7 @@ export const docsContent = {
   "gtm-troubleshooting": Page32,
   "billing": Page33,
   "desktop-download": DesktopDownloadPage,
+  "release-notes": ReleaseNotesPage,
 };
 
 export const docsSearchIndex: Record<string, string> = {
@@ -122,4 +124,5 @@ export const docsSearchIndex: Record<string, string> = {
   "gtm-troubleshooting": Search32,
   "billing": Search33,
   "desktop-download": DesktopDownloadSearch,
+  "release-notes": ReleaseNotesSearch,
 };

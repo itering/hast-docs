@@ -924,5 +924,16 @@
         "title": "リリース情報を確認する"
       }
     ]
+  },
+  "release-notes": {
+    "title": "リリースノート",
+    "description": "Hast v1.4.10 の新機能と改善点を確認し、紹介動画を視聴できます。",
+    "toc": [
+      { "id": "release-history", "title": "Hast v1.4.10 リリースノート" },
+      { "id": "watch-the-video", "title": "動画を見る（英語）" },
+      { "id": "whats-new", "title": "新機能" },
+      { "id": "improvements", "title": "改善点" },
+      { "id": "get-started", "title": "使い始める" }
+    ]
   }
 }
