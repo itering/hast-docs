@@ -924,5 +924,16 @@
         "title": "Check the release details"
       }
     ]
+  },
+  "release-notes": {
+    "title": "Release notes",
+    "description": "Explore the new features and improvements in Hast v1.4.10 and watch the walkthrough.",
+    "toc": [
+      { "id": "release-history", "title": "Hast v1.4.10 Release Notes" },
+      { "id": "watch-the-video", "title": "Watch the video" },
+      { "id": "whats-new", "title": "What's new" },
+      { "id": "improvements", "title": "Improvements" },
+      { "id": "get-started", "title": "Get started" }
+    ]
   }
 }

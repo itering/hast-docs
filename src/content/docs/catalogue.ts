@@ -1008,6 +1008,19 @@ export const docsPages: DocsPageInfo[] = [
       { "id": "verify", "title": "核对版本信息" }
     ]
   },
+  {
+    "slug": "release-notes",
+    "title": "更新说明",
+    "description": "查看 Hast v1.4.10 的新特性、体验优化和演示视频。",
+    "group": "开始使用",
+    "toc": [
+      { "id": "release-history", "title": "Hast v1.4.10 更新说明" },
+      { "id": "watch-the-video", "title": "观看视频" },
+      { "id": "whats-new", "title": "新特性" },
+      { "id": "improvements", "title": "体验优化" },
+      { "id": "get-started", "title": "快速开始" }
+    ]
+  },
 ];
 
 const groups = {
