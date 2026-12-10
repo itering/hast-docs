@@ -10,6 +10,8 @@
 
 如果 AIP 为当前 Agent 提供共享 HAST Slack App，可在每个 Slack 工作区安装一次；同一工作区的其他 Agent 可以复用该安装。为每个 Agent 设置独立的 `@handle` 并选择允许它回复的频道。handle 在工作区内必须唯一，并使用小写字母、数字、连字符或下划线。多个 Agent 可以共用一个频道：提及目标 Agent 的 `@handle` 即可将消息路由到它，回复会留在该 Agent 的线程中。每个 Agent 的独立 handle 需要 Slack 套餐支持用户组；如果当前套餐不支持，请改用独立 Bot。私有频道需先在 Slack 的“频道详情”→“集成”→“添加应用”中添加 HAST。
 
+对于由 Organization 管理的回复目标，Organization Owner/Admin 可打开 **Organization → Connections**，选择 Workspace 和 Slack 安装，并批准 Agent 可以回复的频道。请先将 Hast App 邀请到 Slack 频道。Workspace 编辑者在设置 Agent 时只能选择已批准的频道。如果你无法管理 Organization connections，可在 Agent 的 Slack 设置中使用 Slack 频道链接或 ID 申请批准；选择频道前先查看申请状态。管理员之后可以撤销批准。
+
 <Note>
 保存配置不代表消息已送达。在已选择的频道中提及该 Agent 的 `@handle` 并确认实际回复。如果当前环境没有共享 App 选项，请按下方自动创建或自主管理 App 的步骤操作。
 </Note>
