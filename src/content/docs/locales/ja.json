@@ -909,7 +909,7 @@
   },
   "desktop-download": {
     "title": "HAST Desktop をダウンロード",
-    "description": "HAST Desktop の安定版 macOS Universal 版をダウンロードしてインストールします。",
+    "description": "Apple シリコン搭載 Mac と Intel 搭載 Mac に対応しています。",
     "toc": [
       {
         "id": "download",
@@ -917,11 +917,11 @@
       },
       {
         "id": "install",
-        "title": "HAST Desktop をインストールして起動する"
+        "title": "インストールとサインイン"
       },
       {
         "id": "verify",
-        "title": "リリース情報を確認する"
+        "title": "インストーラーを検証する"
       }
     ]
   },

@@ -909,7 +909,7 @@
   },
   "desktop-download": {
     "title": "Download HAST Desktop",
-    "description": "Download and install the stable macOS Universal version of HAST Desktop.",
+    "description": "For Macs with Apple silicon or an Intel processor.",
     "toc": [
       {
         "id": "download",
@@ -917,11 +917,11 @@
       },
       {
         "id": "install",
-        "title": "Install and start HAST Desktop"
+        "title": "Install and sign in"
       },
       {
         "id": "verify",
-        "title": "Check the release details"
+        "title": "Verify the installer"
       }
     ]
   },
