@@ -8,6 +8,8 @@ For Slack Apps you manage yourself, each App has one Events Request URL. Use sep
 
 If your AIP workspace offers the shared HAST Slack App for an Agent, install it once per Slack workspace. Other Agents in that workspace can reuse the installation. Give each Agent a unique `@handle` and choose the channels where it can respond. Handles must be unique in the workspace and use lowercase letters, numbers, hyphens, or underscores. Multiple Agents can share a channel: mention the intended Agent's handle to route the request, and replies continue in that Agent's thread. Agent handles require a Slack plan that supports user groups; if your workspace plan does not, use a separate bot. For a private channel, add HAST from Slack → Channel details → Integrations → Add apps before selecting it.
 
+For organization-managed reply targets, an Organization Owner or Admin can open **Organization → Connections**, select the Workspace and Slack installation, and approve the channels where its Agents may reply. Invite the Hast App to the Slack channel first. Workspace editors can choose only approved channels in Agent setup. If you cannot manage Organization connections, request approval from the Agent's Slack setup using the Slack channel link or ID, then check the request status before selecting the channel. An administrator can remove approval later.
+
 <Note>
 A saved configuration does not confirm message delivery. Mention the Agent's `@handle` in a selected channel and verify an actual reply. If the shared-app option is unavailable, use the automatic-creation or self-managed-App setup below.
 </Note>
