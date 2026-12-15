@@ -280,8 +280,7 @@ function Shell({
                   alt="Hast"
                   width={88}
                   height={20}
-                />{" "}
-                <span>docs</span>
+                />
               </a>
               {headerExtras}
               <nav aria-label={t("主导航")}>
