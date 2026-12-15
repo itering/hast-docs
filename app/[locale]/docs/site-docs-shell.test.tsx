@@ -23,7 +23,7 @@ describe('documentation language menu', () => {
         route.slug = slug;
         const user = userEvent.setup();
         render(<SiteDocsShell locale={locale} pages={[{ slug, title: 'Docs', description: '', group: 'Docs', toc: [] }]} searchIndexUrl="/docs-search/index.json">Content</SiteDocsShell>);
-        const summary = screen.getByText(labels[locale], { selector: 'summary' });
+        const summary = screen.getByText(labels[locale], { selector: 'summary > .docs-language-label' }).closest('summary')!;
         await user.click(summary);
         expect(summary.closest('details')?.open).toBe(true);
         const menu = screen.getByRole('navigation', { name: 'Language' });

@@ -282,7 +282,6 @@ function Shell({
                   height={20}
                 />
               </a>
-              {headerExtras}
               <nav aria-label={t("主导航")}>
                 <a href={href("overview")} aria-current="page">
                   {t("文档")}
@@ -303,9 +302,7 @@ function Shell({
                 >
                   <Search size={16} />
                 </button>
-                <a className="docs-header-cta" href={homeHref}>
-                  {t("Hast 首页")}
-                </a>
+                {headerExtras}
                 <button
                   className="docs-icon-button cursor-pointer"
                   type="button"
@@ -314,6 +311,9 @@ function Shell({
                 >
                   {dark ? <Moon size={16} /> : <Sun size={16} />}
                 </button>
+                <a className="docs-header-cta" href={homeHref}>
+                  {t("Hast 首页")}
+                </a>
               </div>
             </header>
           )}
