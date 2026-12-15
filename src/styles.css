@@ -1115,12 +1115,26 @@
 @media (max-width: 800px) {
   .docs-header {
     height: 56px;
-    padding: 0 18px;
-    gap: 14px;
+    padding: 0 12px;
+    gap: 8px;
   }
-  .docs-header nav,
   .docs-header-cta {
     display: none !important;
+  }
+  /* Only the current Docs tab stays beside the wordmark on narrow screens. */
+  .docs-header nav a:not([aria-current]) {
+    display: none;
+  }
+  .docs-header nav a {
+    padding: 4px 8px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .docs-header .docs-brand {
+    flex-shrink: 0;
+  }
+  .docs-header-actions {
+    gap: 0;
   }
   .docs-header-actions {
     margin-left: auto;
