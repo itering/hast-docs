@@ -148,7 +148,7 @@ export function Mermaid({
               onClick={() => zoom(0.25)}
               disabled={view.scale >= 4}
             >
-              <Plus size={15} />
+              <Plus size={14} />
             </button>
             <button
               type="button"
@@ -156,42 +156,42 @@ export function Mermaid({
               onClick={() => zoom(-0.25)}
               disabled={view.scale <= 0.25}
             >
-              <Minus size={15} />
+              <Minus size={14} />
             </button>
             <button
               type="button"
               aria-label="向左平移"
               onClick={() => move(-40, 0)}
             >
-              <ArrowLeft size={15} />
+              <ArrowLeft size={14} />
             </button>
             <button
               type="button"
               aria-label="向右平移"
               onClick={() => move(40, 0)}
             >
-              <ArrowRight size={15} />
+              <ArrowRight size={14} />
             </button>
             <button
               type="button"
               aria-label="向上平移"
               onClick={() => move(0, -40)}
             >
-              <ArrowUp size={15} />
+              <ArrowUp size={14} />
             </button>
             <button
               type="button"
               aria-label="向下平移"
               onClick={() => move(0, 40)}
             >
-              <ArrowDown size={15} />
+              <ArrowDown size={14} />
             </button>
             <button
               type="button"
               aria-label="重置图表"
               onClick={() => setView({ x: 0, y: 0, scale: 1 })}
             >
-              <RotateCcw size={15} />
+              <RotateCcw size={14} />
             </button>
           </div>
         )}

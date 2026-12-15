@@ -62,7 +62,7 @@ export function Accordion({
     >
       <summary className="cursor-pointer">
         <ChevronRight size={16} />
-        {icon && <Icon icon={icon} size={18} iconType={iconType} />}
+        {icon && <Icon icon={icon} size={16} iconType={iconType} />}
         <span>
           <Inline>{title}</Inline>
           {description && <small>{description}</small>}

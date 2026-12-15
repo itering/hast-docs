@@ -21,15 +21,11 @@
   },
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1 --port 3219",
-    "check": "tsc --noEmit && node scripts/check-content.ts",
+    "check": "tsc --noEmit && node scripts/check-content.ts && node scripts/sync-hast-design.ts --check",
     "test": "vitest run",
     "build": "next build && node scripts/prepare-export.ts"
   },
   "dependencies": {
-    "@fortawesome/free-brands-svg-icons": "~7.3.1",
-    "@fortawesome/free-regular-svg-icons": "~7.3.1",
-    "@fortawesome/free-solid-svg-icons": "~7.3.1",
-    "@iconify-json/tabler": "~1.2.38",
     "@mdx-js/mdx": "~3.1.1",
     "@mermaid-js/layout-elk": "~1.0.1",
     "lucide-react": "~0.575.0",

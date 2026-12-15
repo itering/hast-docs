@@ -272,7 +272,7 @@ function Shell({
                 aria-expanded={menu}
                 onClick={() => setMenu(!menu)}
               >
-                {menu ? <X size={19} /> : <Menu size={19} />}
+                {menu ? <X size={16} /> : <Menu size={16} />}
               </button>
               <a className="docs-brand" href={href("overview")}>
                 <img
@@ -302,7 +302,7 @@ function Shell({
                   aria-label={t("搜索文档")}
                   onClick={openSearch}
                 >
-                  <Search size={17} />
+                  <Search size={16} />
                 </button>
                 <a className="docs-header-cta" href={homeHref}>
                   {t("Hast 首页")}
@@ -313,7 +313,7 @@ function Shell({
                   aria-label={dark ? t("切换浅色主题") : t("切换深色主题")}
                   onClick={toggleTheme}
                 >
-                  {dark ? <Moon size={17} /> : <Sun size={17} />}
+                  {dark ? <Moon size={16} /> : <Sun size={16} />}
                 </button>
               </div>
             </header>
@@ -328,7 +328,7 @@ function Shell({
                 aria-expanded={menu}
                 onClick={() => setMenu(!menu)}
               >
-                {menu ? <X size={18} /> : <Menu size={18} />}
+                {menu ? <X size={16} /> : <Menu size={16} />}
               </button>
               <span>{page.title}</span>
               <button
@@ -337,7 +337,7 @@ function Shell({
                 aria-label={t("搜索文档")}
                 onClick={openSearch}
               >
-                <Search size={18} />
+                <Search size={16} />
               </button>
             </div>
           )}
@@ -427,7 +427,7 @@ function Shell({
             <aside className="docs-toc" aria-label={t("页面辅助内容")}>
               <div className="docs-toc-default">
                 <h2>
-                  <List size={13} /> {t("在此页面")}
+                  <List size={14} /> {t("在此页面")}
                 </h2>
                 <nav aria-label={t("本页目录")}>
                   {toc.map((item) => (
@@ -466,7 +466,7 @@ function Shell({
             }}
           >
             <div className="docs-search-input-row">
-              <Search size={19} />
+              <Search size={16} />
               <input
                 autoFocus
                 placeholder={t("搜索文档…")}
@@ -480,7 +480,7 @@ function Shell({
                 aria-label={t("关闭搜索")}
                 onClick={() => dialog.current?.close()}
               >
-                <X size={18} />
+                <X size={16} />
               </button>
             </div>
             <div className="docs-search-results">

@@ -39,7 +39,7 @@ export function CopyButton({
       }}
       aria-label={translatedLabel}
     >
-      {status === "copied" ? <Check size={15} /> : <Copy size={15} />}
+      {status === "copied" ? <Check size={14} /> : <Copy size={14} />}
       <span aria-live="polite">
         {status === "copied"
           ? t("已复制")
