@@ -1,0 +1,38 @@
+{
+  "repository": "itering/hast-mono",
+  "commit": "98a3082405d079100aaf49255deec9ba2d6b33b0",
+  "files": {
+    "vendor/hast-design/tokens.css": {
+      "source": "packages/design-tokens/src/tokens.css",
+      "sha256": "3f7f2bb680078d483e347952dd03fb560cdca5e7f951d74fd0d3efc0fa32ef60"
+    },
+    "vendor/hast-design/colors.css": {
+      "source": "packages/design-tokens/src/colors.css",
+      "sha256": "3736975186cd3469c69951b257c4e17edbba6ef1bc5b47b2d965b7a80dc1a94f"
+    },
+    "public/fonts/Manrope-Variable.ttf": {
+      "source": "assets/fonts/Manrope-Variable.ttf",
+      "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6"
+    },
+    "public/fonts/Manrope-OFL.txt": {
+      "source": "assets/fonts/Manrope-OFL.txt",
+      "sha256": "d6a309fcfb963d329a93baf9df66fa5f3c23a4be2b5f67edf24d6cafecde12ac"
+    },
+    "public/fonts/JetBrainsMono-Latin-Variable.woff2": {
+      "source": "assets/fonts/JetBrainsMono-Latin-Variable.woff2",
+      "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+    },
+    "public/fonts/JetBrainsMono-OFL.txt": {
+      "source": "assets/fonts/JetBrainsMono-OFL.txt",
+      "sha256": "bb1c26eb6fe1839e3759548777c8a35b9495ce4878a4b833b1b63d43ff313a4b"
+    },
+    "public/brand/hast-text.svg": {
+      "source": "assets/brand/hast-text.svg",
+      "sha256": "55c193cb987b293e442907e57b4294bfb804fff6ac6374d05a5e7519922fe79b"
+    },
+    "public/brand/hast-text-white.svg": {
+      "source": "assets/brand/hast-text-white.svg",
+      "sha256": "e62aba93e59916c0445e0e2fb5123d41bfd1c06199d8b3079f2fb0c0da40e00d"
+    }
+  }
+}

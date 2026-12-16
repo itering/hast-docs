@@ -1,0 +1,208 @@
+/* Shared Hast UI scale. Product apps use these values instead of local
+   numbers; `pnpm design:check` reports anything outside the scale. */
+:root {
+  --hast-font-ui:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  /* Type: 12 meta, 13 lists/tables/buttons, 14 body, 16 section and dialog
+     titles, 20 page titles, 24 onboarding titles only. */
+  --hast-text-12: 12px;
+  --hast-text-13: 13px;
+  --hast-text-14: 14px;
+  --hast-text-16: 16px;
+  --hast-text-20: 20px;
+  --hast-text-24: 24px;
+  --hast-leading-tight: 1.4;
+  --hast-leading-body: 1.6;
+  /* Fixed line box for single-line controls, chips and compact rows. */
+  --hast-leading-control: 20px;
+  --hast-leading-title: 32px;
+  --hast-weight-regular: 400;
+  --hast-weight-medium: 500;
+  --hast-weight-semibold: 600;
+
+  /* Radius: 4 tags and badges, 6 buttons/inputs/nav items, 8 cards and
+     menus, 12 dialogs. Pills are for status dots and avatars only. */
+  --hast-radius-4: 4px;
+  --hast-radius-6: 6px;
+  --hast-radius-8: 8px;
+  --hast-radius-12: 12px;
+
+  /* Spacing on a 4px grid: page 32, between sections 24, card 16. */
+  --hast-space-1: 4px;
+  --hast-space-2: 8px;
+  --hast-space-3: 12px;
+  --hast-space-4: 16px;
+  --hast-space-5: 20px;
+  --hast-space-6: 24px;
+  --hast-space-8: 32px;
+  --hast-space-12: 48px;
+
+  /* Controls: 28 compact, 32 default, 36 primary form actions; touch
+     targets never drop below 40. */
+  --hast-control-sm: 28px;
+  --hast-control-md: 32px;
+  --hast-control-lg: 36px;
+  --hast-control-touch: 40px;
+
+  /* Icons: 14 inline, 16 default, 20 empty states and collapsed nav. */
+  --hast-icon-sm: 14px;
+  --hast-icon-md: 16px;
+  --hast-icon-lg: 20px;
+  --hast-icon-stroke: 1.75;
+
+  /* Content width: 640 forms and dialogs, 800 conversation reading columns,
+     960 settings and detail pages, 1200 lists and workbenches. */
+  --hast-width-narrow: 640px;
+  --hast-width-reading: 800px;
+  --hast-width-medium: 960px;
+  --hast-width-wide: 1200px;
+  --hast-width-sidebar: 200px;
+  --hast-width-sidebar-rail: 56px;
+  /* Account and overflow menus that list names and emails. */
+  --hast-width-menu: 256px;
+  /* Set by the product shell; shared content uses it to retain viewport centering. */
+  --hast-navigation-width: 0px;
+
+  /* Controls have subtle relief; page cards stay flat. */
+  --hast-control-surface: color-mix(
+    in srgb,
+    var(--hast-color-surface) 85%,
+    var(--hast-color-hover)
+  );
+  --hast-shadow-control:
+    inset 0 1px 0 rgb(255 255 255 / 0.05), 0 1px 2px rgb(0 0 0 / 0.08);
+  --hast-shadow-menu:
+    0 4px 16px rgb(15 23 42 / 0.08), 0 1px 2px rgb(15 23 42 / 0.06);
+  --hast-shadow-dialog: 0 16px 48px rgb(15 23 42 / 0.16);
+
+  /* Linear progress: a light pill track under the fill. Built from palette
+     roles, so every color theme and its dark variant get a quiet track
+     instead of the browser's dark grey. Owners set the fill color. */
+  --hast-progress-track: color-mix(
+    in srgb,
+    var(--hast-color-border) 60%,
+    var(--hast-color-hover)
+  );
+  --hast-progress-fill: var(--hast-color-accent);
+
+  /* Dialogs: one anatomy everywhere (header, scrolling body, footer).
+     Widths: sm confirmations and one-field prompts, md ordinary forms,
+     lg multi-section editors, xl readers and media. Spacing grows from a
+     field's own label/help (6) to sibling fields (16) to titled groups (24). */
+  --hast-dialog-width-sm: 440px;
+  --hast-dialog-width-md: 560px;
+  --hast-dialog-width-lg: 720px;
+  --hast-dialog-width-xl: 960px;
+  --hast-dialog-inset: 80px;
+  --hast-dialog-inset-mobile: 16px;
+  --hast-dialog-padding: 24px;
+  --hast-dialog-padding-mobile: 16px;
+  --hast-dialog-header-gap: 4px;
+  --hast-dialog-field-gap: 16px;
+  --hast-dialog-section-gap: 24px;
+  --hast-dialog-overlay: rgb(15 23 42 / 0.48);
+
+  /* Motion: 120 hover/press, 200 expand/dialog, one easing curve. */
+  --hast-duration-fast: 120ms;
+  --hast-duration: 200ms;
+  --hast-ease: cubic-bezier(0.2, 0, 0, 1);
+  /* Entrances reference these instead of local keyframes; a variable keeps
+     the global animation name inside CSS Modules. Only the loops run
+     longer than the motion scale. */
+  --hast-motion-fade-in: hast-fade-in var(--hast-duration) var(--hast-ease) both;
+  --hast-motion-rise-in: hast-rise-in var(--hast-duration) var(--hast-ease) both;
+  --hast-motion-expand: hast-expand var(--hast-duration) var(--hast-ease) both;
+  --hast-motion-pulse: hast-pulse 1.6s ease-in-out infinite;
+  --hast-motion-spin: hast-spin 2s linear infinite;
+
+  /* Focus: one 2px ring in the focus colour. Controls use the outer offset;
+     rows and cells inside a clipping container use the inset one. */
+  --hast-focus-ring: 2px solid var(--hast-color-focus);
+  --hast-focus-offset: 2px;
+  --hast-focus-offset-inset: -2px;
+  /* Disabled controls: half opacity with the not-allowed cursor. */
+  --hast-disabled-opacity: 0.5;
+}
+
+/* Dark surfaces need deeper, neutral shadows for menus and dialogs to read as
+   raised; the slate light-mode tint disappears on dark canvases. */
+[data-theme="dark"] {
+  --hast-shadow-menu:
+    0 4px 16px rgb(0 0 0 / 0.32), 0 1px 2px rgb(0 0 0 / 0.24);
+  --hast-shadow-dialog: 0 16px 48px rgb(0 0 0 / 0.48);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --hast-duration-fast: 0ms;
+    --hast-duration: 0ms;
+    --hast-motion-pulse: none;
+  }
+}
+
+@keyframes hast-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes hast-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@keyframes hast-expand {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@keyframes hast-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+@keyframes hast-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* One stroke width for every lucide icon; the CSS property overrides the
+   per-icon `stroke-width` attribute. */
+svg.lucide {
+  stroke-width: var(--hast-icon-stroke);
+}
+
+/* Checkboxes and radio buttons. Inside a label (or a `hast-choice-row`),
+   `hast-choice` centers the control on the first line of text, so wrapped
+   labels and descriptions never move it. `1lh` is read from the control, which
+   inherits its type from the row: put the first line's text size on the row.
+   `hast-choice-block` is the same control centered on a whole selectable card.
+   Unlayered, so layered input styles (touch font size, utilities) cannot skew
+   the line height. */
+:root {
+  --hast-choice-size: 16px;
+}
+.hast-choice,
+.hast-choice-block {
+  box-sizing: border-box;
+  flex: none;
+  width: var(--hast-choice-size);
+  height: var(--hast-choice-size);
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.hast-choice:disabled,
+.hast-choice-block:disabled {
+  cursor: not-allowed;
+}
+:is(label, .hast-choice-row) > .hast-choice {
+  align-self: start;
+  margin-block-start: max(0px, calc((1lh - var(--hast-choice-size)) / 2));
+}

@@ -1,0 +1,360 @@
+/* Shared Hast colors: ten palettes (light and dark) and one fixed set of
+ * semantic aliases. AIP, Desktop, Account pages and @hast/ui read the
+ * `--hast-color-*` aliases; components never pick a palette value directly.
+ *
+ * Palette roles (`--palette-*`) are the theme layer. `data-color-theme`
+ * selects a preset and `data-theme="dark"` its dark variant; both may sit on
+ * any element, so previews can show another theme in place.
+ * Preset sources: folke/tokyonight.nvim, nordtheme/nord,
+ * catppuccin/palette, morhetz/gruvbox, EdenEast/nightfox.nvim,
+ * dracula/dracula-theme, atom/one-dark-syntax, atom/one-light-syntax,
+ * and altercation/solarized. Text roles use readable palette colors.
+ *
+ * Status roles (error, warning, success, info) start from each preset's own
+ * red, yellow, green and blue. Where that hue reads below 4.5:1 as text on the
+ * preset's canvas, surface or sidebar, it is darkened (light) or lightened
+ * (dark) within the same hue. The Hast default keeps the AIP status colors and
+ * the blue-grey dark surfaces; its accent #5265df (dark #7b8af0) is the
+ * primary action color of every Hast product.
+ */
+:root,
+[data-color-theme="hast"] {
+  --palette-canvas: #ffffff;
+  --palette-surface: #ffffff;
+  --palette-sidebar: #f7f8fa;
+  --palette-text: #0b0828;
+  --palette-secondary: #646273;
+  --palette-tertiary: #6b6878;
+  --palette-border: #e6e8ee;
+  --palette-hover: #f5f6f8;
+  --palette-accent: #5265df;
+  --palette-accent-text: #ffffff;
+  --palette-focus: #5265df;
+  --palette-error: #c52a28;
+  --palette-warning: #9a6700;
+  --palette-success: #18794e;
+  --palette-info: #245fbd;
+}
+:root[data-theme="dark"],
+[data-color-theme="hast"][data-theme="dark"] {
+  --palette-canvas: #181a20;
+  --palette-surface: #1d2028;
+  --palette-sidebar: #14161c;
+  --palette-text: #e7e9f0;
+  --palette-secondary: #9b9fac;
+  --palette-tertiary: #8b90a0;
+  --palette-border: #30343f;
+  --palette-hover: #22252e;
+  --palette-accent: #7b8af0;
+  --palette-accent-text: #111522;
+  --palette-focus: #7b8af0;
+  --palette-error: #e9aaa3;
+  --palette-warning: #dfbf8b;
+  --palette-success: #9bb8a8;
+  --palette-info: #9cb8dc;
+}
+[data-color-theme="tokyo-night"] {
+  --palette-canvas: #e1e2e7;
+  --palette-surface: #e1e2e7;
+  --palette-sidebar: #d0d5e3;
+  /* Darken Day's foreground for normal-size text on its sidebar. */
+  --palette-text: #2f53a7;
+  --palette-secondary: #2f53a7;
+  --palette-tertiary: #2f53a7;
+  --palette-border: #a8aecb;
+  --palette-hover: #c4c8da;
+  --palette-accent: #3760bf;
+  --palette-accent-text: #e1e2e7;
+  --palette-focus: #3760bf;
+  --palette-error: #b8093c;
+  --palette-warning: #715832;
+  --palette-success: #4b6431;
+  --palette-info: #1359b7;
+}
+[data-color-theme="tokyo-night"][data-theme="dark"] {
+  --palette-canvas: #1a1b26;
+  --palette-surface: #1f2231;
+  --palette-sidebar: #16161e;
+  --palette-text: #c0caf5;
+  --palette-secondary: #a9b1d6;
+  --palette-tertiary: #a9b1d6;
+  --palette-border: #3b4261;
+  --palette-hover: #292e42;
+  --palette-accent: #7aa2f7;
+  --palette-accent-text: #16161e;
+  --palette-focus: #7aa2f7;
+  --palette-error: #f7768e;
+  --palette-warning: #e0af68;
+  --palette-success: #9ece6a;
+  --palette-info: #7aa2f7;
+}
+[data-color-theme="nord"] {
+  --palette-canvas: #eceff4;
+  --palette-surface: #e5e9f0;
+  --palette-sidebar: #d8dee9;
+  --palette-text: #2e3440;
+  --palette-secondary: #3b4252;
+  --palette-tertiary: #4c566a;
+  --palette-border: #aab4c4;
+  --palette-hover: #d8dee9;
+  --palette-accent: #3b4252;
+  --palette-accent-text: #eceff4;
+  --palette-focus: #5e81ac;
+  --palette-error: #a3424b;
+  --palette-warning: #7d5b16;
+  --palette-success: #50693b;
+  --palette-info: #476489;
+}
+[data-color-theme="nord"][data-theme="dark"] {
+  --palette-canvas: #2e3440;
+  --palette-surface: #3b4252;
+  --palette-sidebar: #2e3440;
+  --palette-text: #eceff4;
+  --palette-secondary: #e5e9f0;
+  --palette-tertiary: #d8dee9;
+  --palette-border: #4c566a;
+  --palette-hover: #434c5e;
+  --palette-accent: #88c0d0;
+  --palette-accent-text: #2e3440;
+  --palette-focus: #88c0d0;
+  --palette-error: #d89fa4;
+  --palette-warning: #ebcb8b;
+  --palette-success: #a3be8c;
+  --palette-info: #97b2cc;
+}
+[data-color-theme="catppuccin"] {
+  --palette-canvas: #eff1f5;
+  --palette-surface: #e6e9ef;
+  --palette-sidebar: #dce0e8;
+  --palette-text: #4c4f69;
+  --palette-secondary: #5c5f77;
+  --palette-tertiary: #5c5f77;
+  --palette-border: #acb0be;
+  --palette-hover: #ccd0da;
+  --palette-accent: #1e66f5;
+  --palette-accent-text: #ffffff;
+  --palette-focus: #1e66f5;
+  --palette-error: #c60e36;
+  --palette-warning: #895712;
+  --palette-success: #2d701e;
+  --palette-info: #0a55ea;
+}
+[data-color-theme="catppuccin"][data-theme="dark"] {
+  --palette-canvas: #1e1e2e;
+  --palette-surface: #181825;
+  --palette-sidebar: #11111b;
+  --palette-text: #cdd6f4;
+  --palette-secondary: #a6adc8;
+  --palette-tertiary: #9399b2;
+  --palette-border: #45475a;
+  --palette-hover: #313244;
+  --palette-accent: #89b4fa;
+  --palette-accent-text: #11111b;
+  --palette-focus: #89b4fa;
+  --palette-error: #f38ba8;
+  --palette-warning: #f9e2af;
+  --palette-success: #a6e3a1;
+  --palette-info: #89b4fa;
+}
+[data-color-theme="gruvbox"] {
+  --palette-canvas: #fbf1c7;
+  --palette-surface: #f9f5d7;
+  --palette-sidebar: #f2e5bc;
+  --palette-text: #3c3836;
+  --palette-secondary: #504945;
+  --palette-tertiary: #665c54;
+  --palette-border: #bdae93;
+  --palette-hover: #ebdbb2;
+  --palette-accent: #076678;
+  --palette-accent-text: #fbf1c7;
+  --palette-focus: #076678;
+  --palette-error: #9d0006;
+  --palette-warning: #8c5b0f;
+  --palette-success: #6e690d;
+  --palette-info: #076678;
+}
+[data-color-theme="gruvbox"][data-theme="dark"] {
+  --palette-canvas: #282828;
+  --palette-surface: #32302f;
+  --palette-sidebar: #1d2021;
+  --palette-text: #ebdbb2;
+  --palette-secondary: #d5c4a1;
+  --palette-tertiary: #bdae93;
+  --palette-border: #504945;
+  --palette-hover: #3c3836;
+  --palette-accent: #83a598;
+  --palette-accent-text: #1d2021;
+  --palette-focus: #83a598;
+  --palette-error: #fc6857;
+  --palette-warning: #fabd2f;
+  --palette-success: #b8bb26;
+  --palette-info: #83a598;
+}
+[data-color-theme="nightfox"] {
+  --palette-canvas: #f6f2ee;
+  --palette-surface: #f6f2ee;
+  --palette-sidebar: #e4dcd4;
+  --palette-text: #3d2b5a;
+  --palette-secondary: #643f61;
+  --palette-tertiary: #824d5b;
+  --palette-border: #aab0ad;
+  --palette-hover: #dbd1dd;
+  --palette-accent: #2848a9;
+  --palette-accent-text: #f6f2ee;
+  --palette-focus: #2848a9;
+  --palette-error: #a5222f;
+  --palette-warning: #9a4b02;
+  --palette-success: #396847;
+  --palette-info: #2848a9;
+}
+[data-color-theme="nightfox"][data-theme="dark"] {
+  --palette-canvas: #192330;
+  --palette-surface: #212e3f;
+  --palette-sidebar: #131a24;
+  --palette-text: #cdcecf;
+  --palette-secondary: #aeafb0;
+  --palette-tertiary: #aeafb0;
+  --palette-border: #39506d;
+  --palette-hover: #29394f;
+  --palette-accent: #719cd6;
+  --palette-accent-text: #131a24;
+  --palette-focus: #719cd6;
+  --palette-error: #d6788f;
+  --palette-warning: #dbc074;
+  --palette-success: #81b29a;
+  --palette-info: #719cd6;
+}
+[data-color-theme="dracula"] {
+  --palette-canvas: #fffbeb;
+  --palette-surface: #fffbeb;
+  --palette-sidebar: #f1ecda;
+  --palette-text: #1f1f1f;
+  --palette-secondary: #6c664b;
+  --palette-tertiary: #6c664b;
+  --palette-border: #cfcfde;
+  --palette-hover: #cfcfde;
+  --palette-accent: #036a96;
+  --palette-accent-text: #fffbeb;
+  --palette-focus: #036a96;
+  --palette-error: #c33828;
+  --palette-warning: #7d6914;
+  --palette-success: #14710a;
+  --palette-info: #036a96;
+}
+[data-color-theme="dracula"][data-theme="dark"] {
+  --palette-canvas: #282a36;
+  --palette-surface: #303341;
+  --palette-sidebar: #21222c;
+  --palette-text: #f8f8f2;
+  --palette-secondary: #cfcfde;
+  --palette-tertiary: #cfcfde;
+  --palette-border: #44475a;
+  --palette-hover: #44475a;
+  --palette-accent: #8be9fd;
+  --palette-accent-text: #282a36;
+  --palette-focus: #8be9fd;
+  --palette-error: #ff6c6c;
+  --palette-warning: #f1fa8c;
+  --palette-success: #50fa7b;
+  --palette-info: #8be9fd;
+}
+[data-color-theme="atom-one"] {
+  --palette-canvas: #fafafa;
+  --palette-surface: #ffffff;
+  --palette-sidebar: #f0f0f0;
+  --palette-text: #383a42;
+  --palette-secondary: #696c77;
+  --palette-tertiary: #696c77;
+  --palette-border: #d4d4d4;
+  --palette-hover: #e5e5e6;
+  --palette-accent: #315caa;
+  --palette-accent-text: #ffffff;
+  --palette-focus: #4078f2;
+  --palette-error: #cf2d1f;
+  --palette-warning: #916301;
+  --palette-success: #3c7a3c;
+  --palette-info: #2162f0;
+}
+[data-color-theme="atom-one"][data-theme="dark"] {
+  --palette-canvas: #282c34;
+  --palette-surface: #2c313a;
+  --palette-sidebar: #21252b;
+  --palette-text: #abb2bf;
+  --palette-secondary: #abb2bf;
+  --palette-tertiary: #abb2bf;
+  --palette-border: #3e4451;
+  --palette-hover: #3e4451;
+  --palette-accent: #61afef;
+  --palette-accent-text: #21252b;
+  --palette-focus: #61afef;
+  --palette-error: #e37981;
+  --palette-warning: #e5c07b;
+  --palette-success: #98c379;
+  --palette-info: #61afef;
+}
+[data-color-theme="solarized"] {
+  --palette-canvas: #fdf6e3;
+  --palette-surface: #fdf6e3;
+  --palette-sidebar: #eee8d5;
+  --palette-text: #073642;
+  --palette-secondary: #52686f;
+  --palette-tertiary: #52686f;
+  --palette-border: #93a1a1;
+  --palette-hover: #eee8d5;
+  --palette-accent: #586e75;
+  --palette-accent-text: #fdf6e3;
+  --palette-focus: #586e75;
+  --palette-error: #ca2522;
+  --palette-warning: #826200;
+  --palette-success: #5f6e00;
+  --palette-info: #1e6da5;
+}
+[data-color-theme="solarized"][data-theme="dark"] {
+  --palette-canvas: #002b36;
+  --palette-surface: #073642;
+  --palette-sidebar: #00212a;
+  --palette-text: #93a1a1;
+  --palette-secondary: #93a1a1;
+  --palette-tertiary: #93a1a1;
+  --palette-border: #586e75;
+  --palette-hover: #073642;
+  --palette-accent: #2aa198;
+  --palette-accent-text: #002b36;
+  --palette-focus: #2aa198;
+  --palette-error: #e87775;
+  --palette-warning: #c29300;
+  --palette-success: #8ea300;
+  --palette-info: #48a0de;
+}
+
+/* Semantic aliases. Fixed names for every product; the values follow the
+ * palette above. Declared wherever a theme can change so a scoped preview
+ * recomputes them instead of inheriting the root's resolved colors. */
+:root,
+[data-color-theme],
+[data-theme] {
+  --hast-color-canvas: var(--palette-canvas);
+  --hast-color-surface: var(--palette-surface);
+  --hast-color-sidebar: var(--palette-sidebar);
+  --hast-color-hover: var(--palette-hover);
+  --hast-color-border: var(--palette-border);
+  --hast-color-text: var(--palette-text);
+  --hast-color-text-secondary: var(--palette-secondary);
+  --hast-color-text-tertiary: var(--palette-tertiary);
+  /* Primary action fill and the text drawn on it. */
+  --hast-color-accent: var(--palette-accent);
+  --hast-color-on-accent: var(--palette-accent-text);
+  --hast-color-focus: var(--palette-focus);
+  --hast-color-error: var(--palette-error);
+  --hast-color-warning: var(--palette-warning);
+  --hast-color-success: var(--palette-success);
+  --hast-color-info: var(--palette-info);
+  /* Solid destructive fills (danger buttons) and the text drawn on them. */
+  --hast-color-danger-solid: var(--palette-error);
+  --hast-color-on-danger: #ffffff;
+}
+/* Light status text is too pale as a dark-mode fill; one deep red keeps white
+   text readable on destructive buttons in every dark palette. */
+[data-theme="dark"] {
+  --hast-color-danger-solid: #b82e3d;
+}
