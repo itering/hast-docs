@@ -1,13 +1,19 @@
 .panel {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 18px;
+  display: grid;
+  align-content: center;
+  gap: 12px;
   padding: 18px;
   min-height: 80px;
   border: 1px solid var(--docs-border);
   border-radius: 10px;
   background: var(--docs-subtle);
+}
+
+.installer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
 }
 
 .panel .link:any-link {

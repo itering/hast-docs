@@ -6,14 +6,41 @@ import styles from "./desktop-download.module.css";
 
 const releaseOrigin = "https://hast-desktop.fra1.digitaloceanspaces.com";
 
-type Installer = { url: string; version: string; bytes: number };
+type Installer = {
+  url: string;
+  version: string;
+  bytes: number;
+  platform: "darwin-arm64" | "darwin-universal";
+};
 
-export function DesktopDownload({ label, loading, unavailable }: {
+function selectInstallers(releases: unknown): Installer[] {
+  if (!Array.isArray(releases)) return [];
+
+  // The index orders stable releases from newest to oldest.
+  const stable: Installer[] = releases.filter((release) =>
+    release?.prerelease === false &&
+    (release.platform === "darwin-arm64" || release.platform === "darwin-universal") &&
+    typeof release.version === "string" && /^\d+\.\d+\.\d+$/.test(release.version) &&
+    typeof release.url === "string" &&
+    release.url.startsWith(`${releaseOrigin}/`) && release.url.endsWith(".dmg") &&
+    Number.isSafeInteger(release.bytes) && release.bytes > 0
+  );
+  const latest = stable[0];
+  if (!latest) return [];
+  if (latest.platform === "darwin-universal") return [latest];
+
+  const intel = stable.find((release) => release.platform === "darwin-universal");
+  return intel ? [latest, intel] : [latest];
+}
+
+export function DesktopDownload({ label, appleSiliconLabel, intelLabel, loading, unavailable }: {
   label: string;
+  appleSiliconLabel: string;
+  intelLabel: string;
   loading: string;
   unavailable: string;
 }) {
-  const [installer, setInstaller] = useState<Installer | null>();
+  const [installers, setInstallers] = useState<Installer[]>();
 
   useEffect(() => {
     const request = new AbortController();
@@ -23,22 +50,10 @@ export function DesktopDownload({ label, loading, unavailable }: {
         const response = await fetch(`${releaseOrigin}/releases.json`, { signal: request.signal });
         if (!response.ok) throw new Error("Could not load the Desktop release index.");
 
-        // The public index orders stable releases from newest to oldest.
         const { releases } = await response.json();
-        const release = releases?.[0];
-        if (
-          release?.prerelease === false &&
-          release.platform === "darwin-universal" &&
-          typeof release.version === "string" && /^\d+\.\d+\.\d+$/.test(release.version) &&
-          release.url === `${releaseOrigin}/desktop-v${release.version}/hast-desktop-v${release.version}-darwin-universal.dmg` &&
-          Number.isSafeInteger(release.bytes) && release.bytes > 0
-        ) {
-          setInstaller({ url: release.url, version: release.version, bytes: release.bytes });
-        } else {
-          setInstaller(null);
-        }
+        setInstallers(selectInstallers(releases));
       } catch {
-        if (!request.signal.aborted) setInstaller(null);
+        if (!request.signal.aborted) setInstallers([]);
       }
     }
 
@@ -46,18 +61,24 @@ export function DesktopDownload({ label, loading, unavailable }: {
     return () => request.abort();
   }, []);
 
+  const platformLabels = {
+    "darwin-arm64": appleSiliconLabel,
+    "darwin-universal": installers?.length === 1 ? label : intelLabel,
+  };
+
   return (
     <div className={styles.panel}>
-      {installer ? (
-        <a className={styles.link} href={installer.url}>
-          <Download aria-hidden="true" size={18} />
-          {label}
-        </a>
-      ) : null}
-      <span className={styles.details} role="status">
-        {installer ? `v${installer.version} · ${Math.round(installer.bytes / 1_000_000)} MB · .dmg`
-          : installer === null ? unavailable : loading}
-      </span>
+      {installers?.length ? installers.map((installer) => (
+        <div className={styles.installer} key={installer.url}>
+          <a className={styles.link} href={installer.url}>
+            <Download aria-hidden="true" size={18} />
+            {platformLabels[installer.platform]}
+          </a>
+          <span className={styles.details}>
+            v{installer.version} · {Math.round(installer.bytes / 1_000_000)} MB · .dmg
+          </span>
+        </div>
+      )) : <span className={styles.details} role="status">{installers ? unavailable : loading}</span>}
     </div>
   );
 }
