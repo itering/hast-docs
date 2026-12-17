@@ -8,6 +8,8 @@ Read `README.md` and `MAINTENANCE.md` before editing.
   deployment inventories, or raw operational responses into this repository.
 - Keep examples free of credentials and real account data.
 - Use TypeScript for new procedural scripts and the pinned Node.js/pnpm versions.
+- Use self-hosted runners for all CI and release jobs, including matrix jobs.
+  Only jobs that require macOS may use GitHub-hosted macOS runners.
 - Run `pnpm check`, `pnpm test`, and `pnpm build` before a merge.
 - Do not add E2E flows or live product probes to CI. Local browser acceptance is
   separate from static checks and unit tests.

@@ -37,7 +37,7 @@ concurrency:
   queue: max
 jobs:
   plan:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, itering-ci]
     timeout-minutes: 5
     outputs:
       request: ${{ steps.plan.outputs.request }}
@@ -61,7 +61,7 @@ jobs:
   tag:
     needs: plan
     if: needs.plan.outputs.dry_run == 'false' && needs.plan.outputs.published == 'false'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, itering-ci]
     timeout-minutes: 5
     permissions:
       contents: write
@@ -91,7 +91,7 @@ jobs:
     environment: staging
     needs: [plan, tag, deploy]
     if: always() && needs.plan.result == 'success' && needs.plan.outputs.dry_run == 'false'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, itering-ci]
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
