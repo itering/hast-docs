@@ -1,5 +1,36 @@
 <h2 id="release-history">Release history</h2>
 
+<h3 id="v1419">v1.4.19</h3>
+
+Released on December 18, 2026.
+
+This release clears four everyday snags around authorization and chat channels. A stale internal-system grant no longer blocks saving Agent settings, the inbox asks for re-authorization with a one-click way to keep your selected tools, active personal WeChat groups appear in the conversation directory, and images in Knowledge no longer hold a full bucket of shared allowance.
+
+<h4 id="v1419-video">Watch the video</h4>
+
+<iframe
+  className="docs-video"
+  src="https://www.youtube.com/embed/s8AV1Cdje6I"
+  title="Hast v1.4.19 — Watch the video"
+  loading="lazy"
+  referrerPolicy="strict-origin-when-cross-origin"
+  allow="encrypted-media; picture-in-picture"
+  allowFullScreen
+/>
+
+[https://youtu.be/s8AV1Cdje6I](https://youtu.be/s8AV1Cdje6I)
+
+<h4 id="v1419-fixes">Fixes</h4>
+
+- **Agent settings save with a stale grant** — When an internal-system grant expires, unrelated settings such as the model or name save as usual, and the page names the system that needs a new grant. Runs pause until you re-authorize, then continue.
+- **Inbox flags grant changes, one click keeps your tools** — When a connection, credential, or tool schema changes, the inbox tells you. Agent settings list the affected tools, so you can keep your selection, refresh the authorization, and save. If the credential changed, verify the connection first.
+- **Personal WeChat group chats join the directory** — Active groups appear in the channel directory with name search, pagination, name resolution, and selection. Picking a group reads from its first page of messages and backfills the history.
+- **Knowledge images reserve by pixels** — Image processing reserves an allowance based on pixel count, and receipts settle immediately, so background frames no longer tie up shared allowance. Compressed PDFs still reserve the full context to avoid underestimating.
+
+<h4 id="v1419-get-started">Get started</h4>
+
+Visit [Hast](https://hast.so) and open your workspace.
+
 <h3 id="v1417">v1.4.17</h3>
 
 Released on December 16, 2026.

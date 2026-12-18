@@ -1,5 +1,36 @@
 <h2 id="release-history">版本记录</h2>
 
+<h3 id="v1419">v1.4.19</h3>
+
+发布于 2026 年 12 月 18 日。
+
+这一版收拾了授权和群聊里的四处日常麻烦。内部系统授权过期后，Agent 设置仍能保存；收件箱会主动提醒重新授权，还能一键保留已选工具；个人微信的活跃群聊进入会话目录；知识处理里的图片也不再整档占用共享额度。
+
+<h4 id="v1419-video">观看视频</h4>
+
+<iframe
+  className="docs-video"
+  src="https://www.youtube.com/embed/zXhSyajttx0"
+  title="Hast v1.4.19 — 观看视频"
+  loading="lazy"
+  referrerPolicy="strict-origin-when-cross-origin"
+  allow="encrypted-media; picture-in-picture"
+  allowFullScreen
+/>
+
+[https://youtu.be/zXhSyajttx0](https://youtu.be/zXhSyajttx0)
+
+<h4 id="v1419-fixes">问题修复</h4>
+
+- **授权失效时，Agent 设置仍能保存** — 内部系统授权过期后，模型、名称等无关设置照常保存，设置页会指出哪个内部系统需要更新授权。运行会暂停，重新授权后继续。
+- **收件箱提示授权变化，一键保留工具** — 连接、凭据或工具结构发生变化时，收件箱会主动通知。在 Agent 设置里能看到受影响的工具，保留已选工具并更新授权后即可保存；凭据变化时，先提示重新验证连接。
+- **个人微信的群聊进入会话目录** — 活跃的群聊会出现在渠道目录里，支持按群名搜索、翻页、名称解析和选择。选中群聊后从第一页消息开始读取，历史消息会补齐。
+- **知识图片按像素预留额度** — 处理图片时按图片像素计算预留上限，处理回执立即结算，后台视频帧不会再把共享额度长时间占满。压缩 PDF 仍按完整上下文预留，避免低估。
+
+<h4 id="v1419-get-started">快速开始</h4>
+
+访问 [Hast](https://hast.so)，打开工作区即可使用。
+
 <h3 id="v1417">v1.4.17</h3>
 
 发布于 2026 年 12 月 16 日。

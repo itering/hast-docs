@@ -1015,6 +1015,7 @@ export const docsPages: DocsPageInfo[] = [
     "group": "开始使用",
     "toc": [
       { "id": "release-history", "title": "版本记录" },
+      { "id": "v1419", "title": "v1.4.19" },
       { "id": "v1417", "title": "v1.4.17" },
       { "id": "v1410", "title": "v1.4.10" }
     ]
