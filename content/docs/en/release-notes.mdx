@@ -1,5 +1,42 @@
 <h2 id="release-history">Release history</h2>
 
+<h3 id="v1424">v1.4.24</h3>
+
+Released on December 21, 2026.
+
+Hast v1.4.24 keeps Knowledge sync moving when a document fails. Files that repeatedly time out now back off instead of blocking every pass, one dataset prepares several documents at once, and a picture shared by two documents is processed only once.
+
+<h4 id="v1424-video">Watch the video</h4>
+
+<iframe
+  className="docs-video"
+  src="https://www.youtube.com/embed/Wbz4FGFd_iI"
+  title="Hast v1.4.24 — Watch the video"
+  loading="lazy"
+  referrerPolicy="strict-origin-when-cross-origin"
+  allow="encrypted-media; picture-in-picture"
+  allowFullScreen
+/>
+
+[https://youtu.be/Wbz4FGFd_iI](https://youtu.be/Wbz4FGFd_iI)
+
+<h4 id="v1424-improvements">Improvements</h4>
+
+- **Documents prepare in parallel** — Up to three documents from one dataset are prepared at the same time and their results return to the same index writer, so a large library catches up sooner. A failure in one document no longer cancels extraction already running for the others.
+- **Pictures are read in parallel** — Up to four pictures inside one document are read at the same time, and the merged text keeps the original order of text and pictures.
+- **A shared picture is charged once** — When two documents contain the same picture, the second one reuses the finished result instead of paying for the same extraction again.
+
+<h4 id="v1424-fixes">Fixes</h4>
+
+- **A timing-out document steps aside** — A document whose extraction keeps failing now retries after 5 minutes, then 15 minutes, 45 minutes and finally 2 hours, so one heavy file no longer holds up the whole sync every 10 minutes. Everything else keeps indexing.
+- **Large libraries count materials quickly** — Counting the materials in a knowledge collection no longer scans the whole library, so workspaces with large Google Drive sources no longer wait 30 to 130 seconds for the count.
+- **CSV exports with a BOM import again** — CSV files from Google Drive that begin with a byte-order mark import correctly instead of failing.
+- **Long PDFs get more time** — PDF extraction now allows 300 seconds, and an interrupted local extraction is released without being marked as failed.
+
+<h4 id="v1424-get-started">Get started</h4>
+
+Visit [Hast](https://hast.so) and open your workspace.
+
 <h3 id="v1419">v1.4.19</h3>
 
 Released on December 18, 2026.
