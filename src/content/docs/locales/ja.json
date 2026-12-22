@@ -930,6 +930,7 @@
     "description": "Hast のバージョン履歴から、新機能と改善点を確認できます。",
     "toc": [
       { "id": "release-history", "title": "バージョン履歴" },
+      { "id": "v1425", "title": "v1.4.25" },
       { "id": "v1424", "title": "v1.4.24" },
       { "id": "v1419", "title": "v1.4.19" },
       { "id": "v1417", "title": "v1.4.17" },
