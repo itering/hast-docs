@@ -1,5 +1,39 @@
 <h2 id="release-history">Release history</h2>
 
+<h3 id="v1425">v1.4.25</h3>
+
+Released on December 22, 2026.
+
+Hast v1.4.25 keeps the shared Knowledge queue fair and cleans up failed compilations promptly. Spreadsheet content is stored in compact tables without losing cell context, and completed spreadsheets upgrade to the new format while remaining searchable.
+
+<h4 id="v1425-video">Watch the video</h4>
+
+<iframe
+  className="docs-video"
+  src="https://www.youtube.com/embed/mlWb1iB8tv8"
+  title="Hast v1.4.25 — Watch the video"
+  loading="lazy"
+  referrerPolicy="strict-origin-when-cross-origin"
+  allow="encrypted-media; picture-in-picture"
+  allowFullScreen
+/>
+
+[https://youtu.be/mlWb1iB8tv8](https://youtu.be/mlWb1iB8tv8)
+
+<h4 id="v1425-improvements">Improvements</h4>
+
+- **Compact spreadsheet tables** — Spreadsheet evidence is written as compact 2D Markdown tables, with about 6 KiB per section and no fixed row limit. Sparse, merged, or oversized rows fall back to row-and-column coordinates, so every saved value remains addressable; template overhead drops from roughly 12× to about 1.3×.
+- **Completed spreadsheets upgrade in place** — Existing completed spreadsheets are automatically re-parsed into the version 2 format. Version 1 content stays searchable—even when document IDs are duplicated—until the new version finishes, and a version 2 failure is surfaced so the dataset can be retried.
+
+<h4 id="v1425-fixes">Fixes</h4>
+
+- **Large libraries no longer crowd out the shared queue** — Each knowledge base can keep up to 10 running or queued extraction documents across its main index and Wiki compilation datasets, so a large library cannot consume the whole shared queue. Interrupted cleanup remains unblocked.
+- **Failed compilations stop cleanly** — When a non-retryable failure appears in a compilation, no new documents are admitted, and remaining running or queued compilation documents are stopped in batches of 50. The original failure is preferred over cancellation so the real cause stays visible.
+
+<h4 id="v1425-get-started">Get started</h4>
+
+Visit [Hast](https://hast.so) and open Knowledge. The next sync applies these changes automatically; existing spreadsheets do not need a manual re-import.
+
 <h3 id="v1424">v1.4.24</h3>
 
 Released on December 21, 2026.
