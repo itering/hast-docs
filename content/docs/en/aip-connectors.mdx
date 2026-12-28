@@ -1,6 +1,6 @@
 <h2 id="discover">Discover applications and accounts</h2>
 
-A Connector authorizes an external app's tools. It does not create a messaging channel. AIP Connections can hold several accounts for the same provider. Each account starts private until its owner shares it.
+Open **Connected apps** in Hast AIP to connect one or more accounts for the same app. Each account stays private until you share it. Connecting an app does not create a message channel.
 
 Use `connectors:read` to inspect `/connectors/catalog?search=...&limit=20`, `/connectors/status` and `/connectors/accounts`. Follow catalog cursors. Use the exact returned provider slug and read provider-verified readiness. A pending local row is not a usable connection. Verified identity labels distinguish accounts; an unavailable identity must stay explicit. An owner-supplied name is separate from provider identity.
 
@@ -14,13 +14,20 @@ A denied, pending, expired or failed authorization needs resolution. If the clie
 
 <h2 id="use">Select the account for each action</h2>
 
-Personal account sharing requires owner consent, Workspace approval and an Organization app policy covering the selected tools. App approval alone does not share an account. Use the returned sharing and account-selection options; a resource ID does not grant access.
+In **Connected apps**, select an account and open **Account access**. Choose the Agent and where it can use the account.
+
+- **Hast private chat only** limits use to your own private chats with the selected Agent in Hast.
+- **Use in workspace** includes workspace chats for the actions you select. Select **Message channels** for messaging services. Select **Tasks** for manual and scheduled runs. Tasks that start from an external trigger or send results require both options.
+
+For file sync alone, select only read-only sync to Knowledge. If you also select actions, review where the Agent can use them before you save.
+
+Workspace sharing requires the account holder’s consent, workspace approval and an organization policy that allows the selected actions. App approval alone does not share an account. Use the returned sharing and account options. A resource ID does not grant access.
 
 At each human conversation run, eligible accounts are pinned under current grants. The user's narrower selection persists in the conversation. Use `connector connected` or the native account list and pass the local `connector_account_ref_id` when several accounts are available. Confirm the intended account and action when ambiguous. Read the account identity reported with the result.
 
-Verified read-only actions can run automatically within current grants. Ordinary Agent chats, scheduled tasks, and manual runs of saved tasks can also execute connector actions already covered by the selected account's current tool and audience grants, without a second confirmation. Channel actions still require external-use permission; background actions that use external input or deliver to a channel need the applicable audience grants. A grant change or revocation takes effect for later actions. Personal-assistant approval behavior is unchanged. A tool-name prefix or HTTP method alone does not prove read-only behavior. Do not retry an uncertain write before inspecting the provider result.
+Verified read-only actions can run automatically within current grants. Ordinary Agent chats and manual or scheduled tasks can use authorized actions without a second confirmation. Grant changes and revocations apply to subsequent actions. The Assistant keeps its own confirmation rules. A tool name or HTTP method alone does not prove that an action is read-only. If a write has an uncertain result, check the provider before you retry.
 
-Use the native `connector` tool when available. External-account management stays in Connections and its management API. Custom HTTP tools use explicit destination rules and Secrets instead of Connector OAuth. Raw proxy execution is not a way around account or tool grants.
+Use the native `connector` tool when available. External-account management stays in **Connected apps** and its management API. Custom HTTP tools use explicit destination rules and Secrets instead of Connector OAuth. Raw proxy execution is not a way around account or tool grants.
 
 <h2 id="share-tool-scope">Choose fixed tools or all tools</h2>
 
@@ -28,7 +35,7 @@ When sharing an account, select named tools for a fixed grant, or choose **All t
 
 On permission cards, a summary appears when more than five individual tools are requested or authorized. Select **View all** to expand the card and inspect the tool names; select **Show less** to collapse the list again. This control reveals the listed tools; it does not change the grant.
 
-For a pending app-capability request, an Organization Owner or Admin can open **Organization → Connections** and review the destination Workspace, provider, requested tools, and any Knowledge sync access. Approve only the intended scope. Organization approval sets the maximum capabilities available in that Workspace; it does not share a member's personal account, which still requires the account owner's separate grant. A pending or partially approved request is not full access.
+For a pending app-capability request, an Organization Owner or Admin can open **App permissions** and review the destination Workspace, provider, requested tools, and any Knowledge sync access. Approve only the intended scope. Organization approval sets the maximum capabilities available in that Workspace; it does not share a member's personal account, which still requires the account owner's separate grant. A pending or partially approved request is not full access.
 
 <h2 id="github-app">Connect a GitHub organization</h2>
 
@@ -42,6 +49,6 @@ Read `/connectors/accounts/{id}` before changing supported status or metadata. T
 
 `DELETE /connectors/accounts/{id}` disconnects the provider account and removes the local reference. Read back its absence and status before reporting success. A provider error can prevent the operation. Keep other accounts and their grants unchanged. See the [API reference](aip-api-reference) for current fields and [business tools](aip-tools) for custom services.
 
-<h2 id="automation-account-selection">Choose accounts for background and external runs</h2>
+<h2 id="automation-account-selection">Choose accounts for tasks and message channels</h2>
 
-Scheduled or saved Task runs use the Agent's background account selection; channel-triggered runs use its external selection. These selections are separate from the account pinned in a human conversation. Review the intended providers and accounts for each run mode in the Agent's Connector settings. If no account is selected for a provider, a run can use its sole eligible account; when there is more than one, choose the intended account explicitly. Runs keep their selected accounts rather than silently switching to another one. If a selected account is no longer available under current grants, choose an eligible account for that mode and retry the run.
+In the Agent’s **Connected apps** settings, check which account each task or message channel uses. These accounts can differ from the one selected in a chat. If only one account is eligible, the run can use it automatically. If several accounts are eligible, select one. If that account becomes unavailable, select an eligible account and retry. The run does not switch accounts automatically. The account holder can reconnect an invalid connection in **Connected apps**.

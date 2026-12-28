@@ -324,7 +324,7 @@ export const docsPages: DocsPageInfo[] = [
       },
       {
         "id": "wechat-accounts",
-        "title": "获取微信客服账号"
+        "title": "获取微信客服账户"
       },
       {
         "id": "use",
@@ -418,11 +418,11 @@ export const docsPages: DocsPageInfo[] = [
   {
     "slug": "aip-whatsapp-api",
     "title": "手动配置 WhatsApp Cloud API",
-    "description": "通过 REST 或 MCP 接入现有 Meta WhatsApp Business 账号。",
+    "description": "通过 REST 或 MCP 接入现有 Meta WhatsApp Business 账户。",
     "toc": [
       {
         "id": "prepare",
-        "title": "准备 Meta 账号"
+        "title": "准备 Meta 账户"
       },
       {
         "id": "create",
@@ -467,12 +467,12 @@ export const docsPages: DocsPageInfo[] = [
   },
   {
     "slug": "aip-connectors",
-    "title": "授权并使用 Connector 账号",
-    "description": "连接外部账号，选择允许使用的工具，并核对每次操作。",
+    "title": "连接应用并设置授权范围",
+    "description": "连接外部账户，选择允许使用的工具，并核对每次操作。",
     "toc": [
       {
         "id": "discover",
-        "title": "发现应用和账号"
+        "title": "发现应用和账户"
       },
       {
         "id": "authorize",
@@ -480,11 +480,11 @@ export const docsPages: DocsPageInfo[] = [
       },
       {
         "id": "use",
-        "title": "为每个动作选择账号"
+        "title": "为每个动作选择账户"
       },
       {
         "id": "disconnect",
-        "title": "维护或断开账号"
+        "title": "维护或断开账户"
       }
     ],
     "group": "AIP",
@@ -547,7 +547,7 @@ export const docsPages: DocsPageInfo[] = [
       },
       {
         "id": "account",
-        "title": "准备账号授权"
+        "title": "准备账户授权"
       },
       {
         "id": "connect",
@@ -559,7 +559,7 @@ export const docsPages: DocsPageInfo[] = [
       },
       {
         "id": "identifiers",
-        "title": "保存账号信息"
+        "title": "保存账户信息"
       },
       {
         "id": "credentials",
@@ -637,7 +637,7 @@ export const docsPages: DocsPageInfo[] = [
       },
       {
         "id": "authorize",
-        "title": "授权微信客服账号"
+        "title": "授权微信客服账户"
       },
       {
         "id": "verify",
@@ -729,7 +729,7 @@ export const docsPages: DocsPageInfo[] = [
       },
       {
         "id": "wechat-accounts",
-        "title": "获取微信客服账号"
+        "title": "获取微信客服账户"
       }
     ]
   },
@@ -761,7 +761,7 @@ export const docsPages: DocsPageInfo[] = [
       },
       {
         "id": "agent",
-        "title": "通过 Growth Agent 操作项目"
+        "title": "通过增长助手操作项目"
       }
     ]
   },
@@ -881,7 +881,7 @@ export const docsPages: DocsPageInfo[] = [
     "toc": [
       {
         "id": "connect",
-        "title": "连接账号"
+        "title": "连接账户"
       },
       {
         "id": "property",
@@ -935,7 +935,7 @@ export const docsPages: DocsPageInfo[] = [
   },
   {
     "slug": "gtm-growth-agent",
-    "title": "使用 Growth Agent",
+    "title": "使用增长助手",
     "description": "通过项目内对话读取资料或发起后台操作。",
     "group": "GTM",
     "toc": [

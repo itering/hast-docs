@@ -1,4 +1,4 @@
-<h2 id="prepare">准备 Meta 账号</h2>
+<h2 id="prepare">准备 Meta 账户</h2>
 
 这里介绍手动 Meta Cloud API 流程。当前 AIP WhatsApp 向导使用 Business Coexistence，见 [AIP WhatsApp](aip-whatsapp)。手动流程不会开启共存，也不同于 WhatsApp Web 或 Twilio。
 
@@ -22,7 +22,7 @@ App Secret 验证回调签名，webhook verify token 则由稍后的 Hast 安装
 
 App 级 webhook 设置与 WABA 订阅是不同步骤。检查目标 App 已订阅目标 WABA。若 App 服务多个 WABA，应保留其他 WABA 的正常路由。callback override 对整个 WABA 生效，不只影响一个号码。使用受支持 Graph API 版本，检查返回的 App ID 及存在的 override。
 
-回调验证成功不能证明账号具备消息资格，也不能证明入站处理或回复送达。
+回调验证成功不能证明账户具备消息资格，也不能证明入站处理或回复送达。
 
 <h2 id="verify">绑定、测试和维护</h2>
 

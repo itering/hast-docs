@@ -65,10 +65,18 @@ describe.each(["zh-CN", "en", "ja"] as const)("%s product documentation", (local
 });
 
 describe("zh-CN product terminology", () => {
-  it("uses the current Connectors and Secrets names", () => {
+  it("uses current navigation and account terms in the guides", () => {
     for (const page of getDocsPages("zh-CN")) {
       const text = [page.title, ...page.toc.map((h) => h.title), source(page.slug)].join("\n");
       expect(text, page.slug).not.toMatch(/已连接应用|连接应用与设置能力/);
+      if (page.slug !== "release-notes") {
+        expect(text, page.slug).not.toMatch(/(?:账|帐)号|工作空间|计划任务|AIP Connections|Connector 账户|个人 Assistant/);
+      }
+    }
+    const apps = getDocsPages("zh-CN").find((page) => page.slug === "aip-connectors");
+    expect(apps?.title).toContain("连接应用");
+    for (const label of ["仅限本人在 Hast 中私聊", "在工作区使用", "消息渠道", "任务"]) {
+      expect(source("aip-connectors")).toContain(`**${label}**`);
     }
     const secrets = getDocsPages("zh-CN").find((page) => page.slug === "aip-secrets");
     expect(secrets?.title).toBe("管理机密");

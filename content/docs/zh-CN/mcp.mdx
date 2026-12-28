@@ -46,9 +46,9 @@ Public API Key 是连接凭证。把真实值保存在客户端的安全凭据�
 | [通过 API 或 MCP 连接消息渠道](aip-channel-api) | `channels` |
 | [手动配置 WhatsApp Cloud API](aip-whatsapp-api) | `whatsapp` |
 | [通过 API 使用 Knowledge、CRM 与记忆](aip-knowledge-crm-api) | `knowledge-crm` |
-| [授权并使用 Connector 账号](aip-connectors) | `connectors` |
+| [连接应用并设置授权范围](aip-connectors) | `connectors` |
 
-<h2 id="wechat-accounts">获取微信客服账号</h2>
+<h2 id="wechat-accounts">获取微信客服账户</h2>
 
 先读取 [渠道 API 指南](aip-channel-api) 完成微信客服草稿和企业微信配置，再使用带 `channels:write` 的 Profile API 密钥调用 `post_channels_connection_id_wechat_kf_accounts`：
 
@@ -59,7 +59,7 @@ Public API Key 是连接凭证。把真实值保存在客户端的安全凭据�
 }
 ```
 
-真实应用 Secret 只通过客户端安全工具参数传入，不要写入提示词、日志或回执。结果为 `status` 和 `body.accounts`，每项包含 `name`、`open_kfid`、`manage_privilege`。按名称选择有管理权限的账号后，调用 `patch_channels_connection_id_wechat_kf`，保留相同 `path`，在 `body` 传入 `corp_secret` 和选中的 `open_kfid`。获取列表不会保存凭据或绑定账号；单 Agent 对话密钥无法调用这些工具。详细响应与错误见 [API 参考](aip-api-reference#wechat-accounts)。
+真实应用 Secret 只通过客户端安全工具参数传入，不要写入提示词、日志或回执。结果为 `status` 和 `body.accounts`，每项包含 `name`、`open_kfid`、`manage_privilege`。按名称选择有管理权限的账户后，调用 `patch_channels_connection_id_wechat_kf`，保留相同 `path`，在 `body` 传入 `corp_secret` 和选中的 `open_kfid`。获取列表不会保存凭据或绑定账户；单 Agent 对话密钥无法调用这些工具。详细响应与错误见 [API 参考](aip-api-reference#wechat-accounts)。
 
 <h2 id="use">让 Agent 开始工作</h2>
 
@@ -68,16 +68,16 @@ Public API Key 是连接凭证。把真实值保存在客户端的安全凭据�
 ```text
 请使用已连接的 Hast AIP MCP，先读取 the Agent client guide at the Docs URL advertised by the server，
 再根据我的需求读取对应指南，并发现当前密钥可用的工具和资源。
-不要显示任何凭证。创建 Agent 前先核对可选模型、已有 Skills、知识库和已连接账号。
+不要显示任何凭证。创建 Agent 前先核对可选模型、已有 Skills、知识库和已连接的账户。
 执行异步任务后继续读取状态和事件，直到得到最终结果。
-如需第三方账号授权，请告诉我具体步骤；未完成的授权或投递要明确说明。
+如需第三方账户授权，请告诉我具体步骤；未完成的授权或投递要明确说明。
 
 我的需求：列出当前业务身份下已有的 Agent，并说明各自用途，暂不修改配置。
 ```
 
 需要创建企业 Agent 时，可使用客户端提供的 `build_enterprise_agent` 提示词，并在 `requirements` 中填写业务需求。它返回业务需求和 Docs 链接。先读取对应指南，再调用工具；该提示词本身不会修改配置。
 
-常见交付流程是先发现资源，再准备 Skill、机密和知识库，保存 Agent 配置，完成渠道或外部账号授权，最后调用 Agent 并读取会话事件。验收时检查实际回复、知识引用和业务操作结果；如需渠道投递，还要在原渠道确认收到消息。
+常见交付流程是先发现资源，再准备 Skill、机密和知识库，保存 Agent 配置，完成渠道或外部账户授权，最后调用 Agent 并读取会话事件。验收时检查实际回复、知识引用和业务操作结果；如需渠道投递，还要在原渠道确认收到消息。
 
 <h2 id="results">理解结果与限制</h2>
 
@@ -89,12 +89,12 @@ Public API Key 是连接凭证。把真实值保存在客户端的安全凭据�
 | --- | --- |
 | 查看会话过程或结果 | `get_sessions_id_trace`、`get_sessions_id_result`；`sessions:read` |
 | 预览时间或查询定时执行 | `get_schedules_preview`、`get_schedules_scheduleID_runs_runID_trace`；`schedules:read` |
-| 添加自动评估 | `post_schedules_scheduleID_runs_runID_reviews`；`schedules:write` 与 Workspace 写入权限；记录为 `model`，不是人工验收 |
+| 添加自动评估 | `post_schedules_scheduleID_runs_runID_reviews`；`schedules:write` 与工作区写入权限；记录为 `model`，不是人工验收 |
 | 查看 Secret 资料 | `get_secrets_secretID`；`secrets:read`；不会返回保存的值 |
 | 查看 Agent 授权 | `get_workspaces_id_agent_access`、`post_workspaces_id_agent_access_agentId_search`；`workspace-permissions:read` 和匹配的登录会话；搜索 POST 是只读操作 |
 | 管理协作组与工作 | 明确授予 `collaboration:read/write` 并提供匹配的登录会话，再发现 `/collaboration` 相关工具 |
 
-普通只携带 Bearer Key 的 MCP 客户端无法发现或调用上述需要登录态的授权查询与协作工具。客户端还必须支持密钥创建者在同一 Workspace 中当前有效的登录会话；不要把会话 Cookie 放进提示词或共享配置。角色和资源权限仍照常检查，协作权限不会授予 Agent 执行授权。内置助手沿用自己的较窄工具范围，不能给自己审批或提权。
+普通只携带 Bearer Key 的 MCP 客户端无法发现或调用上述需要登录态的授权查询与协作工具。客户端还必须支持密钥创建者在同一工作区中当前有效的登录会话；不要把会话 Cookie 放进提示词或共享配置。角色和资源权限仍照常检查，协作权限不会授予 Agent 执行授权。内置助手沿用自己的较窄工具范围，不能给自己审批或提权。
 
 文档快照不代表生产环境已发布；所连接的服务更新后，请重新发现工具。协作接口保留历史交接的查看、暂停与撤销，不再提供已退役的创建交接或重试操作。
 
