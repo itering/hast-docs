@@ -2,6 +2,10 @@
 
 Open **Connected apps** in Hast AIP to connect one or more accounts for the same app. Each account stays private until you share it. Connecting an app does not create a message channel.
 
+1. Open **Connected apps**. In **Discover apps**, find the app and select **Connect**.
+2. Confirm the account and permissions with the provider. When you return to Hast, check the app and account under **Your accounts**. Complete any request to reconnect.
+3. Select **Authorize Agent** for first use. To review or change an existing grant, open **Account access**.
+
 Use `connectors:read` to inspect `/connectors/catalog?search=...&limit=20`, `/connectors/status` and `/connectors/accounts`. Follow catalog cursors. Use the exact returned provider slug and read provider-verified readiness. A pending local row is not a usable connection. Verified identity labels distinguish accounts; an unavailable identity must stay explicit. An owner-supplied name is separate from provider identity.
 
 <h2 id="authorize">Complete provider consent</h2>
@@ -14,12 +18,12 @@ A denied, pending, expired or failed authorization needs resolution. If the clie
 
 <h2 id="use">Select the account for each action</h2>
 
-In **Connected apps**, select an account and open **Account access**. Choose the Agent and where it can use the account.
+Choose an Agent, where it can use this account and which actions it can perform.
 
 - **Hast private chat only** limits use to your own private chats with the selected Agent in Hast.
 - **Use in workspace** includes workspace chats for the actions you select. Select **Message channels** for messaging services. Select **Tasks** for manual and scheduled runs. Tasks that start from an external trigger or send results require both options.
 
-For file sync alone, select only read-only sync to Knowledge. If you also select actions, review where the Agent can use them before you save.
+For file sync alone, select **All eligible Agents (incl. future)** and **Use in workspace**. Select only read-only sync to Knowledge. Leave the other actions unchecked. If you add actions, review where the Agent can use them before you save.
 
 Workspace sharing requires the account holder’s consent, workspace approval and an organization policy that allows the selected actions. App approval alone does not share an account. Use the returned sharing and account options. A resource ID does not grant access.
 
@@ -31,7 +35,7 @@ Use the native `connector` tool when available. External-account management stay
 
 <h2 id="share-tool-scope">Choose fixed tools or all tools</h2>
 
-When sharing an account, select named tools for a fixed grant, or choose **All tools** (`*`) to include the provider's available tools, including direct provider API requests through `proxy_execute`. A fixed list does not add new tools automatically and does not authorize `proxy_execute`; review it when the provider catalog changes. A grant for all tools can include tools added later, so use it only when that wider access is intended. Effective access is the intersection of the connection holder's shared grant and the Organization app approval: organization approval is a ceiling and cannot expand the holder's grant. Tool sharing is separate from account consent and the background or external-access options. An **Awaiting approval** or **Partially approved** status is not full access. Writes must meet the effective permission in force when they are confirmed and dispatched, and results must meet it when returned or replayed; confirmation does not preserve access after a grant changes. All tools does not bypass provider OAuth scopes or the existing Agent, audience, account-selection, and per-action approval checks. Check the displayed grant and approval status before relying on a tool.
+When sharing an account, select named tools for a fixed grant, or choose **All tools** (`*`) to include the provider's available tools, including direct provider API requests through `proxy_execute`. A fixed list does not add new tools automatically and does not authorize `proxy_execute`; review it when the provider catalog changes. A grant for all tools can include tools added later, so use it only when that wider access is intended. Effective access is the intersection of the connection holder's shared grant and the Organization app approval: organization approval is a ceiling and cannot expand the holder's grant. Tool sharing is separate from account consent and the **Tasks** and **Message channels** options. An **Awaiting approval** or **Partially approved** status is not full access. Writes must meet the effective permission in force when they are confirmed and dispatched, and results must meet it when returned or replayed; confirmation does not preserve access after a grant changes. All tools does not bypass provider OAuth scopes or the existing Agent, audience, account-selection, and per-action approval checks. Check the displayed grant and approval status before relying on a tool.
 
 On permission cards, a summary appears when more than five individual tools are requested or authorized. Select **View all** to expand the card and inspect the tool names; select **Show less** to collapse the list again. This control reveals the listed tools; it does not change the grant.
 
