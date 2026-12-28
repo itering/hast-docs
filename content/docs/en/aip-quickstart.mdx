@@ -14,12 +14,12 @@ Open [Assistant](aip-agents#assistant) in the AIP sidebar. Ask it to create an A
 
 To create the Agent manually, use the form as follows.
 
-1. In the Agent list, select **Create Agent** to open the form.
-2. Name it “Requirements assistant” and describe it as “Organize goals, constraints, and open questions.”
-3. Enter the system prompt below.
+1. In the Agent list, select **Create → Create Agent** to open the form.
+2. Enter “Requirements assistant” in **Name** and “Organize goals, constraints, and open questions” in **Directory description**.
+3. Paste the example below into **Agent instructions**.
 4. Choose [Hast Auto](aip-agents#auto-model) or a specific model. If you select a model yourself, choose a reasoning level it supports as needed.
-5. Enable invocation. No business tools or secrets are needed for this example.
-6. Save and confirm that the detail page opens.
+5. Under **Advanced settings**, check that **Availability** is set to **Enable**. This example needs no tools or secrets.
+6. Select **Create Agent** and check that the new Agent’s detail page opens.
 
 ```text
 Organize the requirements supplied by the user.
@@ -33,7 +33,7 @@ Respond in English.
 
 <Step title="Send a test message" id="test" stepNumber={2}>
 
-Open debugging from the detail page, select the new Agent, create a debug session, and send:
+On the new Agent’s detail page, open **Chat** and send the following test message.
 
 ```text
 We need an order lookup assistant for a customer. Support staff will enter an order number in chat.
@@ -48,5 +48,7 @@ Check that the answer retains “this month” and “only query status,” and 
 </Steps>
 
 <h2 id="next">Next steps</h2>
+
+Review past results [by Agent](aip-debug#run-report) or [by saved task](aip-agents#execution-overview).
 
 Add a [Skill](aip-skills) for a repeatable workflow or a [knowledge base](aip-knowledge) for product information. When ready to integrate, create a single-Agent key using the [API quickstart](aip-api-quickstart). For the full Hook URL method, see [Webhook HTTP integration](aip-api).
