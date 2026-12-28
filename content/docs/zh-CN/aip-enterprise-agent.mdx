@@ -30,4 +30,4 @@
 
 根据任务验证实际知识回答、已授权 CRM 操作、应用操作和受控渠道回复；确认原会话中实际收到消息，使用已授权测试接收方。
 
-调度目标写入 `config.webhook_target.hook_id`，回读时区、时间设置和 `next_run_at`；单独的 `config.hook_id` 不会选择 Agent。读取运行记录确认执行，调度记录的 `succeeded` 对应事件的 `run.completed`。用量和估算费用可能不完整或不可用，不等于已结算账单。按依赖顺序清理临时资源。
+调度目标写入 `config.webhook_target.hook_id`，回读时区、时间设置和 `next_run_at`；单独的 `config.hook_id` 不会选择 Agent。读取执行记录确认执行，调度记录的 `succeeded` 对应事件的 `run.completed`。用量和估算费用可能不完整或不可用，不等于已结算账单。按依赖顺序清理临时资源。

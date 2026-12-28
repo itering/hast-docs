@@ -81,7 +81,7 @@ curl --fail-with-body \
 
 授权查询中的 Agent ID 使用接口返回的不透明标识或 `*`，筛选与分页按实际 Schema 填写。已有密钥不会自动获得协作权限；API Key 权限不等于工作区成员资格或 Agent 执行授权。新增渠道绑定会协调执行授权，但原样保存已有绑定不会恢复已撤销的权限，需要有权用户明确恢复该来源。
 
-业务协作不是助手个人功能。历史交接可以查看、暂停或撤销；新安排使用已保存的任务，不再创建或重试已退役的交接规则。内置配置助手沿用自己较窄的工具范围，不能给自己审批或提权。
+业务协作不是助手个人功能。历史交接可以查看、暂停或撤销；新安排使用已保存的任务，不再创建或重试已退役的交接规则。个人助手沿用自己较窄的工具范围，不能给自己审批或提权。
 
 <h2 id="automatic-channels">通过 API 或 MCP 自动创建渠道</h2>
 
@@ -104,7 +104,7 @@ curl --fail-with-body \
 `provider` 可选 `slack` 或 `telegram`；名称分别最多 35、64 个字符。响应 `id` 即后续的 `setup_id`。MCP 创建参数为 `{"body":{...}}`，后续工具把配置 ID 放在 `{"path":{"setup_id":"返回的 ID"}}` 中。
 
 1. 调用 `authorize`。Slack 请求体包含临时 `configuration_token`（Slack Configuration Access Token）；通过客户端安全存储传入，不写进聊天、日志或仓库。Telegram 请求体为 `{}`。MCP 授权参数同时包含 `path` 和 `body`。
-2. 由有权限的本人打开返回的 `url`。Slack 完成官方授权；当状态为 `awaiting_verification` 时，打开 `verification_url`，点击 **Click here to verify**。Telegram 在配置助手中点击 **START** 和 **Create my bot**，确认名称和用户名。API／MCP 不会代替本人完成平台授权。
+2. 由有权限的本人打开返回的 `url`。Slack 完成官方授权；当状态为 `awaiting_verification` 时，打开 `verification_url`，点击 **Click here to verify**。在 Telegram 中点击 **START** 和 **Create my bot**，确认名称和用户名。API／MCP 不会代替本人完成平台授权。
 3. 查询同一个 `setup_id`。只有 `status=complete` 后才调用 `complete`；返回的 `connection.id` 是后续绑定的渠道。首次登记返回 201，重复完成返回同一连接和 200，不会自动绑定 Agent。
 4. 读取 Agent 已有渠道，再通过 `PUT /webhooks/{hook_id}/channels` 保存完整的 `connection_ids`，保留其他需要的关联。最后从实际渠道发送受控测试消息并确认回复。
 
@@ -112,13 +112,13 @@ curl --fail-with-body \
 
 配置有效期为 30 分钟。`failed`、`expired`、`canceled`、`uncertain` 时先检查 `error_code` 和既有结果；不要换 UUID 盲目创建另一个 Bot。回调和返回页面由目标环境固定，调用方不能指定其他地址或 Profile。取消仅处理未完成配置并清除临时凭据，不删除已经创建的平台 App／Bot；已完成配置按正常渠道断开、删除流程处理。
 
-<h2 id="agent-management">运行记录、邮箱及渠道设置</h2>
+<h2 id="agent-management">执行记录、邮箱及渠道设置</h2>
 
 这些管理入口也有对应 MCP 工具，具体参数以 [API 参考](aip-api-reference) 和客户端重新获取的工具 Schema 为准。
 
 | 能力 | API 与权限 |
 | --- | --- |
-| Agent 运行记录 | `GET /webhooks/{hook_id}/runs`，使用 `limit`、`cursor` 翻页；读取 `/runs/{task_id}` 查看指定执行。需要 `webhooks:read` |
+| Agent 执行记录 | `GET /webhooks/{hook_id}/runs`，使用 `limit`、`cursor` 翻页；读取 `/runs/{task_id}` 查看指定执行。需要 `webhooks:read` |
 | Token 与估算成本 | Agent 详情和 `GET /schedules/{scheduleID}/runs` 返回 `token_usage`；分别需要 `webhooks:read`、`schedules:read` |
 | 邮箱名称 | `GET /webhooks/{hook_id}/email/address-suggestion` 获取建议；`GET /email/address?local_part=名称` 检查可用性；`PUT /email/address` 提交 `local_part` 和当前 `address_version`。后两条路径沿用同一 `/webhooks/{hook_id}` 前缀，需要 `channels:read/write` |
 | 多个应用账户 | `GET /connectors/accounts` 列出账户，`POST /connectors/{provider}/oauth/authorize` 连接另一账户；需要 `connectors:read/write` |
