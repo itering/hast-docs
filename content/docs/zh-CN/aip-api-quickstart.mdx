@@ -66,7 +66,7 @@ curl --fail-with-body \
 
 普通任务可通过 `/sessions/{id}/events/stream` 接收 SSE，见 [SSE 接入](aip-api-events#sse)。Profile API 密钥与单 Agent 对话密钥的接口范围不同，不能混用 `/agent/*` 和普通任务路径。
 
-仅有 Profile API 密钥的权限范围不足以执行部分操作。`channel-credentials`、`knowledge-sharing`、`connector-permissions`、`connector-approvals`、`workspace-permissions`、`organization-permissions`、`key-management`、`assistant-sessions` 和 `collaboration` 相关操作还要求密钥创建者当前登录的 AIP 会话，且该会话属于与密钥相同的 Workspace。请为每项操作授予其明确要求的 API 密钥权限；会话不会取代该操作的常规授权，也不会绕过现有角色及成员资格检查。REST 和 MCP 均适用此要求。
+仅有 Profile API 密钥的权限范围不足以执行部分操作。`channel-credentials`、`knowledge-sharing`、`connector-permissions`、`connector-approvals`、`workspace-permissions`、`organization-permissions`、`key-management`、`assistant-sessions` 和 `collaboration` 相关操作还要求密钥创建者当前登录的 AIP 会话，且该会话属于与密钥相同的工作区。请为每项操作授予其明确要求的 API 密钥权限；会话不会取代该操作的常规授权，也不会绕过现有角色及成员资格检查。REST 和 MCP 均适用此要求。
 
 以下业务操作的可用性取决于所连接的服务版本，文档快照不代表生产环境已经发布。路径均相对于 `$HAST_API_BASE`。
 
@@ -75,11 +75,11 @@ curl --fail-with-body \
 | 查看 Agent 授权 | `GET /workspaces/{id}/agent-access` 与只读的 `POST /workspaces/{id}/agent-access/{agentId}/search`；需要 `workspace-permissions:read` 和匹配的登录会话 |
 | 查看执行过程与结果 | `/sessions/{id}/trace`、`/sessions/{id}/result` 使用 `sessions:read`；`/schedules/{scheduleID}/runs/{runID}/trace` 使用 `schedules:read` |
 | 预览执行时间 | `GET /schedules/preview`，需要 `schedules:read`，不会保存或执行任务 |
-| 评估某次任务执行 | `POST /schedules/{scheduleID}/runs/{runID}/reviews`，需要 `schedules:write` 与 Workspace 写入权限；评估标记为 `model`，不是人工验收，也不能修改指令 |
+| 评估某次任务执行 | `POST /schedules/{scheduleID}/runs/{runID}/reviews`，需要 `schedules:write` 与工作区写入权限；评估标记为 `model`，不是人工验收，也不能修改指令 |
 | 查看 Secret 资料 | `GET /secrets/{secretID}`，需要 `secrets:read`；只返回资料，不返回保存的值 |
 | 使用业务协作 | `/collaboration` 提供协作组、工作、讨论、证据和决策；需明确勾选 `collaboration:read/write` 并提供匹配的登录会话 |
 
-授权查询中的 Agent ID 使用接口返回的不透明标识或 `*`，筛选与分页按实际 Schema 填写。已有密钥不会自动获得协作权限；API Key 权限不等于 Workspace 成员资格或 Agent 执行授权。新增渠道绑定会协调执行授权，但原样保存已有绑定不会恢复已撤销的权限，需要有权用户明确恢复该来源。
+授权查询中的 Agent ID 使用接口返回的不透明标识或 `*`，筛选与分页按实际 Schema 填写。已有密钥不会自动获得协作权限；API Key 权限不等于工作区成员资格或 Agent 执行授权。新增渠道绑定会协调执行授权，但原样保存已有绑定不会恢复已撤销的权限，需要有权用户明确恢复该来源。
 
 业务协作不是助手个人功能。历史交接可以查看、暂停或撤销；新安排使用已保存的任务，不再创建或重试已退役的交接规则。内置配置助手沿用自己较窄的工具范围，不能给自己审批或提权。
 
@@ -121,13 +121,13 @@ curl --fail-with-body \
 | Agent 运行记录 | `GET /webhooks/{hook_id}/runs`，使用 `limit`、`cursor` 翻页；读取 `/runs/{task_id}` 查看指定执行。需要 `webhooks:read` |
 | Token 与估算成本 | Agent 详情和 `GET /schedules/{scheduleID}/runs` 返回 `token_usage`；分别需要 `webhooks:read`、`schedules:read` |
 | 邮箱名称 | `GET /webhooks/{hook_id}/email/address-suggestion` 获取建议；`GET /email/address?local_part=名称` 检查可用性；`PUT /email/address` 提交 `local_part` 和当前 `address_version`。后两条路径沿用同一 `/webhooks/{hook_id}` 前缀，需要 `channels:read/write` |
-| 多连接器账号 | `GET /connectors/accounts` 列出账号，`POST /connectors/{provider}/oauth/authorize` 连接另一账号；需要 `connectors:read/write` |
+| 多个应用账户 | `GET /connectors/accounts` 列出账户，`POST /connectors/{provider}/oauth/authorize` 连接另一账户；需要 `connectors:read/write` |
 | Slack 过程展示 | `PATCH /channels/{connection_id}/slack` 支持 `show_tool_progress`；需要 `channels:write` |
 | Telegram 群规则及流式回复 | `PATCH /channels/{connection_id}/telegram` 支持 `default_group_mode`、`show_tool_progress`、`streaming_replies`；需要 `channels:write` |
 
 修改渠道设置前读取 `/channels/{connection_id}/installation`，保留完整触发规则数组；省略可选开关会保留原值。新 Telegram 渠道默认群内 @Bot 或回复 Bot 时唤醒，已有渠道规则不迁移。邮箱改名后旧地址继续作为收件别名；版本冲突或重名时先重新读取，不把失败当作改名成功。
 
-多账号下，Runtime 的 `execute_tool`／`proxy_execute` 使用本地 `connector_account_ref_id` 选择账号；同平台有多个就绪账号时不能省略。账号管理 API 不等同于直接执行外部平台业务操作。
+多账户下，Runtime 的 `execute_tool`／`proxy_execute` 使用本地 `connector_account_ref_id` 选择账户；同平台有多个就绪账户时不能省略。账户管理 API 不等同于直接执行外部平台业务操作。
 
 运行完成、消息送达和业务覆盖分别判断。未知用量不是零，估算成本不是账单扣款；`budget_status=unavailable` 表示没有 Agent／单次运行预算账本，已清理的历史也无法恢复。
 

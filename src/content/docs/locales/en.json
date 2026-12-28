@@ -886,7 +886,7 @@
     ]
   },
   "aip-connectors": {
-    "title": "Authorize and use Connector accounts",
+    "title": "Connect apps and set account access",
     "description": "Connect an external account, select its allowed tools and verify each action.",
     "toc": [
       {

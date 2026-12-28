@@ -1,18 +1,18 @@
 <h2 id="choose">选择渠道流程</h2>
 
-消息渠道和 Connector 账号用途不同。修改前读取 `/channels/setup`、`/channels`、`/channels/agents` 和目标 Agent，使用具有 `channels:read/write` 的 Profile API 密钥。
+消息渠道和应用账户用途不同。修改前读取 `/channels/setup`、`/channels`、`/channels/agents` 和目标 Agent，使用具有 `channels:read/write` 的 Profile API 密钥。
 
 新建 Slack App 或 Telegram Bot 可按[自动渠道配置](aip-api-quickstart#automatic-channels)操作。重试复用相同 setup ID 和请求 UUID。提供方同意、Slack URL 验证和最后的 `/complete` 是独立步骤；取消 setup 不会删除已创建的外部应用。
 
 已有凭证时，用 `POST /channels/setup` 和目录返回的提供方字段。网站使用 `website_url`；Slack 的 bot token 与 signing secret 必须来自同一个 App；Telegram 使用对应 bot token。Email、LINE、SMS、Twilio 使用文档规定的字段。已有 inbox 时先查 `/channels/inboxes`，避免重复创建。
 
-手动 WhatsApp Cloud API 见[专门指南](aip-whatsapp-api)。WhatsApp Web 仅用于归档，不能触发 Agent、回复或接收调度发送。QR 配对需要 `channels:write`，重试保留同一个 connection ID，并由实际账号所有者扫码。个人微信同样提供只读 Knowledge 来源，不是自动回复渠道。
+手动 WhatsApp Cloud API 见[专门指南](aip-whatsapp-api)。WhatsApp Web 仅用于归档，不能触发 Agent、回复或接收调度发送。QR 配对需要 `channels:write`，重试保留同一个 connection ID，并由实际账户所有者扫码。个人微信同样提供只读 Knowledge 来源，不是自动回复渠道。
 
 <h2 id="install">完成提供方安装</h2>
 
 读取 `/channels/{connection_id}/installation`，使用返回的准确 callback URL、验证 token、widget script 或转发地址。创建连接不代表已安装或授权。凭证、私有授权链接和配对 QR 不进入公开交付说明。
 
-企业微信客服先用 `corp_id`、`callback_token`、`encoding_aes_key` 创建草稿。按安装信息配置回调、域名和可信 IP，再以 `corp_secret` 调用 `POST /channels/{connection_id}/wechat-kf/accounts`。按名称选择 `manage_privilege: true` 的账号，再 PATCH 同一渠道，提交该 Secret 和 `open_kfid`。发现账号不会自动保存凭证或绑定。见[微信客服](aip-wechat-kf)与 [MCP 示例](mcp#wechat-accounts)。
+企业微信客服先用 `corp_id`、`callback_token`、`encoding_aes_key` 创建草稿。按安装信息配置回调、域名和可信 IP，再以 `corp_secret` 调用 `POST /channels/{connection_id}/wechat-kf/accounts`。按名称选择 `manage_privilege: true` 的账户，再 PATCH 同一渠道，提交该 Secret 和 `open_kfid`。发现账户不会自动保存凭证或绑定。见[微信客服](aip-wechat-kf)与 [MCP 示例](mcp#wechat-accounts)。
 
 OAuth 提供方需要所有者打开返回链接并完成同一次授权，再回读连接。明确说明拒绝、待授权或配置不可用，避免创建重复连接。
 
@@ -34,8 +34,8 @@ Feishu/Lark 回复规则中的附加条件仅适用于未 @机器人的群消息
 绑定写入需要 `channel-credentials:write` 和密钥创建者匹配的当前登录会话。
 获授权用户可在同一 PUT 路径明确提交
 `{"enable_connection_ids":["OWNED_CONNECTED_CHANNEL"]}`，恢复指定来源并保留其他选择。
-如果执行时报告 Workspace 权限不足，应按[客户端指南](aip-agent-client#identity)
-检查 Agent 访问概览和来源授权。管理修复由获授权用户完成，托管 Assistant 不得自行提权。
+如果执行时报告工作区权限不足，应按[客户端指南](aip-agent-client#identity)
+检查 Agent 访问概览和来源授权。管理修复由获授权用户完成，托管的个人助手不得自行提权。
 
 <h2 id="native-forms">发布 Feishu、Lark 或 Discord 原生表单</h2>
 

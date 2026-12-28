@@ -1,6 +1,6 @@
 <h2 id="prepare">开始前</h2>
 
-准备一个[已启用的 Agent](aip-quickstart)，以及企业微信管理员账号。
+准备一个[已启用的 Agent](aip-quickstart)，以及企业微信管理员账户。
 
 <Note>
 本教程接入企业微信的“微信客服”，让客户在微信中与 Agent 对话，不用于企业内部群机器人。
@@ -101,28 +101,28 @@ AIP 与企业微信必须使用同一组 Token 和 EncodingAESKey。截图中的
 
 </Step>
 
-<Step title="授权微信客服账号" id="authorize" stepNumber={6}>
+<Step title="授权微信客服账户" id="authorize" stepNumber={6}>
 
-进入“微信客服”，创建或选择客服账号，填写客服名称和头像。
+进入“微信客服”，创建或选择客服账户，填写客服名称和头像。
 
 <a href="/docs/channels/wechat-kf/create-service.webp" target="_blank" rel="noreferrer" className="cursor-pointer">
-  <img src="/docs/channels/wechat-kf/create-service.webp" alt="创建客服账号" width={1920} height={1038} loading="lazy" decoding="async" />
+  <img src="/docs/channels/wechat-kf/create-service.webp" alt="创建客服账户" width={1920} height={1038} loading="lazy" decoding="async" />
 </a>
 
-展开客服账号的 API 设置，在“可调用接口的应用”中点击“修改”，选择刚才的应用。
+展开客服账户的 API 设置，在“可调用接口的应用”中点击“修改”，选择刚才的应用。
 
 <a href="/docs/channels/wechat-kf/service-api.webp" target="_blank" rel="noreferrer" className="cursor-pointer">
-  <img src="/docs/channels/wechat-kf/service-api.webp" alt="客服账号 API 设置入口" width={1920} height={683} loading="lazy" decoding="async" />
+  <img src="/docs/channels/wechat-kf/service-api.webp" alt="客服账户 API 设置入口" width={1920} height={683} loading="lazy" decoding="async" />
 </a>
 
-在“企业内部开发”中将客服账号关联到该应用。确认应用可管理本次接入的客服账号。
+在“企业内部开发”中将客服账户关联到该应用。确认应用可管理本次接入的客服账户。
 
 <a href="/docs/channels/wechat-kf/bind-app.webp" target="_blank" rel="noreferrer" className="cursor-pointer">
   <img src="/docs/channels/wechat-kf/bind-app.webp" alt="选择可调用接口的应用" width={1920} height={427} loading="lazy" decoding="async" />
 </a>
 
 <a href="/docs/channels/wechat-kf/select-service.webp" target="_blank" rel="noreferrer" className="cursor-pointer">
-  <img src="/docs/channels/wechat-kf/select-service.webp" alt="关联应用与客服账号" width={1920} height={327} loading="lazy" decoding="async" />
+  <img src="/docs/channels/wechat-kf/select-service.webp" alt="关联应用与客服账户" width={1920} height={327} loading="lazy" decoding="async" />
 </a>
 
 </Step>
@@ -135,10 +135,10 @@ AIP 与企业微信必须使用同一组 Token 和 EncodingAESKey。截图中的
   <img src="/docs/channels/wechat-kf/app-secret.webp" alt="查看应用 Secret 的入口" width={1920} height={1038} loading="lazy" decoding="async" />
 </a>
 
-回到 AIP 安装配置，填写该 Secret，获取客服账号列表并按名称选择目标账号，完成验证。只有一个可管理账号时会自动选择。随后绑定已启用的 Agent。
+回到 AIP 安装配置，填写该 Secret，获取客服账户列表并按名称选择目标账户，完成验证。只有一个可管理账户时会自动选择。随后绑定已启用的 Agent。
 
 <Note>
-Agent ID 不是客服账号的 Open Kf ID。若企业使用独立的微信客服 Secret，请使用组织授权的对应凭证。
+Agent ID 不是客服账户的 Open Kf ID。若企业使用独立的微信客服 Secret，请使用组织授权的对应凭证。
 </Note>
 
 </Step>
@@ -167,7 +167,7 @@ Agent ID 不是客服账号的 Open Kf ID。若企业使用独立的微信客服
 
 </Accordion>
 
-<Accordion title="无法获取客服账号">
+<Accordion title="无法获取客服账户">
 
 核对 Corp ID、Secret 的所属企业与应用，确认应用已获客服授权，并已添加全部可信 IP。
 
@@ -182,5 +182,5 @@ Agent ID 不是客服账号的 Open Kf ID。若企业使用独立的微信客服
 </AccordionGroup>
 
 <Note>
-同一 WeCom Corp ID 下的账号共用企业回调域名。向已连接 AIP 的应用添加服务账号时，请保留现有的完整回调 URL，不要替换；不同渠道的回调路径可以不同。如需域名验证，请原样上传验证文件，并根据 AIP 显示的验证地址，让该文件可通过企业域名的根路径访问。
+同一 WeCom Corp ID 下的账户共用企业回调域名。向已连接 AIP 的应用添加服务账户时，请保留现有的完整回调 URL，不要替换；不同渠道的回调路径可以不同。如需域名验证，请原样上传验证文件，并根据 AIP 显示的验证地址，让该文件可通过企业域名的根路径访问。
 </Note>

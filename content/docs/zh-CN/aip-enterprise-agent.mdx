@@ -18,7 +18,7 @@
 
 <h2 id="bind">绑定知识、工具与渠道</h2>
 
-只创建任务需要的资源。凭证存入只写 Secrets 并引用 ID。按 [Knowledge 与 CRM](aip-knowledge-crm-api)配置 collection 授权与 `crm_ids`，按 [Connectors](aip-connectors)完成账号授权及 Agent 选择。
+只创建任务需要的资源。凭证存入只写 Secrets 并引用 ID。按 [Knowledge 与 CRM](aip-knowledge-crm-api)配置 collection 授权与 `crm_ids`，按 [连接应用](aip-connectors)完成账户授权及 Agent 选择。
 
 自定义 HTTP 工具使用明确的输入 schema、允许访问的目标和 Secret 绑定，具体见[业务工具](aip-tools)及实时 Webhook schema。平台操作方法保留在 System Skills，业务流程放在自定义 Skill。
 
@@ -28,6 +28,6 @@
 
 通过 `/webhooks/{hook_id}/invoke` 调用已保存的 Agent，或按 [API 快速开始](aip-api-quickstart)使用单 Agent 对话密钥。保留返回的 session 和 request ID，分页读取事件，直到对应 run 结束。最终消息、提供方接收请求和 run 完成是不同证据。
 
-根据任务验证实际知识回答、已授权 CRM 操作、Connector 动作和受控渠道回复；确认原会话中实际收到消息，使用已授权测试接收方。
+根据任务验证实际知识回答、已授权 CRM 操作、应用操作和受控渠道回复；确认原会话中实际收到消息，使用已授权测试接收方。
 
 调度目标写入 `config.webhook_target.hook_id`，回读时区、时间设置和 `next_run_at`；单独的 `config.hook_id` 不会选择 Agent。读取运行记录确认执行，调度记录的 `succeeded` 对应事件的 `run.completed`。用量和估算费用可能不完整或不可用，不等于已结算账单。按依赖顺序清理临时资源。
