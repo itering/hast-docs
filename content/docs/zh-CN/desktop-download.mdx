@@ -14,6 +14,8 @@ import { DesktopDownload } from "../../../src/components/docs/desktop-download";
 
 打开 `.dmg` 文件，将应用拖入「应用程序」文件夹，再启动应用并登录 HAST。
 
+浏览器打开后，使用要登录的账户登录，并选择个人或 Team 工作区。请核对授权页面显示的工作区；模型使用费用由该工作区余额支付。登录不会将 Mac 上的文件或应用共享给团队，但 AIP Agent 使用本机应用需要单独授权。确认显示的信息后批准 Desktop 登录。浏览器确认成功后返回 Hast Desktop。若浏览器仍在前台，选择「打开 Hast Desktop」。登录失败时返回应用重试。
+
 <h2 id="verify">校验安装包</h2>
 
 在 [发布索引](https://hast-desktop.fra1.digitaloceanspaces.com/releases.json)中查找对应版本的 SHA-256 校验和。
