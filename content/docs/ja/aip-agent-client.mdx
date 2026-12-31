@@ -1,6 +1,6 @@
 <h2 id="connect">接続と機能の確認</h2>
 
-対象環境の Backplane URL を使います。REST は `BACKPLANE_URL/api/public/v1`、MCP は `BACKPLANE_URL/api/public/v1/mcp` で、同じ Profile API キーを使います。[MCP 接続](mcp)と [API キーの設定](aip-api-quickstart)を確認してください。
+新規接続には [OAuth](mcp#connect) を使います。API キーの新規発行とローテーションは終了しました。既存のキーは取り消すまで使えます。以下の権限は既存のキーを使う [REST](aip-api-quickstart) と MCP に適用されます。
 
 クライアントの Web 読み取り機能で Docs を直接読みます。MCP サーバーは環境に対応する Docs URL を案内します。従来の `hast://guides/*` と `get_guides_topic` は移行リンクだけを返し、本文を保持しません。Web を読めない場合は、その制限と URL をユーザーに伝え、既存の権限を維持します。
 

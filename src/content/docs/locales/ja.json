@@ -1,27 +1,45 @@
 {
   "overview": {
     "title": "Hast について",
-    "description": "Hast AIP での Agent の利用、Hast GTM でのマーケティング、FDE チームとの協業を紹介します。",
+    "description": "アシスタントで日々の作業を進め、繰り返す作業を Agent に任せたり、GTM で製品を宣伝したりできます。",
     "toc": [
       {
+        "id": "first-use",
+        "title": "目的から選ぶ"
+      },
+      {
         "id": "platform",
-        "title": "Hast AIP：FDE の導入を支えるプラットフォーム"
+        "title": "Hast AIP で日常業務を進める"
       },
       {
         "id": "products",
-        "title": "製品ガイドを選ぶ"
-      },
-      {
-        "id": "fde",
-        "title": "FDE：顧客とともに導入を進めるチーム"
-      },
-      {
-        "id": "first-use",
-        "title": "最初に行うこと"
+        "title": "Hast GTM でマーケティングを進める"
       },
       {
         "id": "integration",
-        "title": "プログラムからの接続"
+        "title": "開発ツールやサービスと連携する"
+      },
+      {
+        "id": "fde",
+        "title": "FDE と進める企業導入"
+      }
+    ]
+  },
+  "aip-work": {
+    "title": "アシスタントで最初の仕事を完了する",
+    "description": "会議メモから対応表を作り、承認依頼を確認して結果を保存します。",
+    "toc": [
+      {
+        "id": "start",
+        "title": "依頼して回答を確認する"
+      },
+      {
+        "id": "workspace",
+        "title": "ワークスペースと承認"
+      },
+      {
+        "id": "result",
+        "title": "結果を保存して再利用する"
       }
     ]
   },
@@ -74,6 +92,42 @@
       {
         "id": "next",
         "title": "次のステップ"
+      }
+    ]
+  },
+  "aip-byoa": {
+    "title": "Desktop でローカル Agent を接続する（BYOA）",
+    "description": "Mac の Codex や Claude Code を AIP から使い、接続状態を確認します。",
+    "toc": [
+      {
+        "id": "mac",
+        "title": "Mac を準備する"
+      },
+      {
+        "id": "connect",
+        "title": "デバイスを選んで試す"
+      },
+      {
+        "id": "recover",
+        "title": "接続を復旧する"
+      }
+    ]
+  },
+  "aip-tasks": {
+    "title": "タスクの予約と実行履歴",
+    "description": "週報を試しに実行し、日時を指定して配信を確認します。",
+    "toc": [
+      {
+        "id": "test",
+        "title": "まず手動で試す"
+      },
+      {
+        "id": "repeat",
+        "title": "毎週実行する"
+      },
+      {
+        "id": "history",
+        "title": "実行と配信を確認する"
       }
     ]
   },
@@ -272,6 +326,42 @@
       {
         "id": "agent",
         "title": "Growth Agent で操作"
+      }
+    ]
+  },
+  "gtm-video": {
+    "title": "動画の制作・レビュー・納品",
+    "description": "企画に合わせてテンプレート、音声、制作方法を選び、完成ファイルを確認します。",
+    "toc": [
+      {
+        "id": "brief",
+        "title": "企画を用意する"
+      },
+      {
+        "id": "produce",
+        "title": "テンプレート、音声、制作方法を選ぶ"
+      },
+      {
+        "id": "delivery",
+        "title": "レビューしてファイルを受け取る"
+      }
+    ]
+  },
+  "gtm-plan": {
+    "title": "マーケティング計画を作成して有効にする",
+    "description": "提案を確認し、実行するタスクを選んで最初の下書きを確認します。",
+    "toc": [
+      {
+        "id": "draft",
+        "title": "提案を作る"
+      },
+      {
+        "id": "review",
+        "title": "内容を確認して修正する"
+      },
+      {
+        "id": "activate",
+        "title": "有効化後にタスクを開始する"
       }
     ]
   },
@@ -517,7 +607,7 @@
   },
   "aip-api-quickstart": {
     "title": "API クイックスタート",
-    "description": "AIP でキーを作成し、保存済み Agent の呼び出し、応答の取得、許可された業務リソースへのアクセスを行います。",
+    "description": "既存のキーで保存済み Agent の呼び出し、応答の取得、許可された業務リソースへのアクセスを行います。",
     "toc": [
       {
         "id": "prepare",
@@ -587,15 +677,15 @@
   },
   "mcp": {
     "title": "MCP 接続",
-    "description": "Public API Key で外部 Agent クライアントから AIP ツールを利用します。",
+    "description": "OAuth または既存の API キーで接続し、ワークスペースを選んで Agent を確認します。",
     "toc": [
       {
         "id": "prepare",
-        "title": "キーと権限を準備"
+        "title": "認証方法を選ぶ"
       },
       {
         "id": "connect",
-        "title": "MCP クライアントを設定"
+        "title": "MCP クライアントを設定する"
       },
       {
         "id": "verify",
@@ -603,7 +693,7 @@
       },
       {
         "id": "wechat-accounts",
-        "title": "WeChat アカウントを取得"
+        "title": "WeChat カスタマーサービスのアカウントを取得"
       },
       {
         "id": "use",

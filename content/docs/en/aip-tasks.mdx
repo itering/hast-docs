@@ -1,0 +1,14 @@
+<h2 id="test">Test a manual run</h2>
+
+1. Expand the Agent in the target workspace and create a Task. Check that the Agent can access the knowledge base for your weekly report.
+2. Name it “Weekly briefing”, choose a manual trigger and enter the instructions below. Save and select **Run once**.
+
+> Use the last seven days of reports in the selected knowledge base. List completed work, blockers and owners with sources. Flag missing information. Do not send anything externally.
+
+<h2 id="repeat">Run every week</h2>
+
+Verify dates and sources. Edit the Task, choose a [time trigger](aip-agents#directory-tasks) and set it for Mondays at 9 am. Save and check the time zone and next run. Recheck after resuming a paused schedule.
+
+<h2 id="history">Check execution and delivery</h2>
+
+Open the [Task execution overview](aip-agents#execution-overview) and find the run by name and time. Wait if queued. On failure, inspect the error and resolve any access issue before retrying. Open the result and verify citations. If delivery is configured, check its status and the destination before resending.

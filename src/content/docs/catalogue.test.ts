@@ -9,6 +9,11 @@ const source = (slug: string, locale = "zh-CN") => readFileSync(
 
 describe.each(["zh-CN", "en", "ja"] as const)("%s product documentation", (locale) => {
   const localizedPages = getDocsPages(locale);
+  it("links Desktop downloads to the localized website", () => {
+    for (const slug of ["overview", "aip-byoa", "desktop-download"]) {
+      expect(source(slug, locale), slug).toContain(`(https://hast.so/${locale}/desktop#download)`);
+    }
+  });
   it("places public API documentation under AIP", () => {
     const apiPages = localizedPages.filter((page) => page.slug.startsWith("aip-api-"));
     expect(apiPages.map((page) => page.slug)).toEqual([

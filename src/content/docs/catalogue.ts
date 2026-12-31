@@ -7,28 +7,28 @@ export const docsPages: DocsPageInfo[] = [
   {
     "slug": "overview",
     "title": "认识 Hast",
-    "description": "了解如何在 Hast AIP 中使用 Agent、通过 Hast GTM 开展营销，以及与 FDE 团队合作。",
+    "description": "用个人助手处理日常工作，创建可重复运行的 Agent，或在 GTM 中推广产品。",
     "group": "开始使用",
     "toc": [
       {
+        "id": "first-use",
+        "title": "从一项具体工作开始"
+      },
+      {
         "id": "platform",
-        "title": "Hast AIP：支持 FDE 交付的平台"
+        "title": "用 Hast AIP 处理日常工作"
       },
       {
         "id": "products",
-        "title": "选择产品指南"
-      },
-      {
-        "id": "fde",
-        "title": "FDE：与客户共同交付的团队"
-      },
-      {
-        "id": "first-use",
-        "title": "从哪里开始"
+        "title": "用 Hast GTM 开展营销"
       },
       {
         "id": "integration",
-        "title": "通过程序接入"
+        "title": "连接开发工具和服务"
+      },
+      {
+        "id": "fde",
+        "title": "企业交付与 FDE"
       }
     ]
   },
@@ -61,6 +61,26 @@ export const docsPages: DocsPageInfo[] = [
       {
         "id": "delivery",
         "title": "与 FDE 一起推进上线"
+      }
+    ]
+  },
+  {
+    "slug": "aip-work",
+    "title": "用个人助手完成第一项工作",
+    "description": "从会议记录生成行动清单，跟进审批并下载结果。",
+    "group": "AIP",
+    "toc": [
+      {
+        "id": "start",
+        "title": "发起工作并检查回复"
+      },
+      {
+        "id": "workspace",
+        "title": "工作区与审批"
+      },
+      {
+        "id": "result",
+        "title": "下载并复用结果"
       }
     ]
   },
@@ -121,6 +141,46 @@ export const docsPages: DocsPageInfo[] = [
       {
         "id": "related",
         "title": "相关操作"
+      }
+    ]
+  },
+  {
+    "slug": "aip-tasks",
+    "title": "定时任务与运行记录",
+    "description": "以每周简报为例，试跑任务、设置时间并核对交付。",
+    "group": "AIP",
+    "toc": [
+      {
+        "id": "test",
+        "title": "先手动运行一次"
+      },
+      {
+        "id": "repeat",
+        "title": "改为每周执行"
+      },
+      {
+        "id": "history",
+        "title": "检查执行与交付"
+      }
+    ]
+  },
+  {
+    "slug": "aip-byoa",
+    "title": "通过 Desktop 连接本机 Agent（BYOA）",
+    "description": "在 AIP 中使用 Mac 上的 Codex 或 Claude Code，验证连接并处理离线问题。",
+    "group": "AIP",
+    "toc": [
+      {
+        "id": "mac",
+        "title": "准备 Mac"
+      },
+      {
+        "id": "connect",
+        "title": "选择设备并试运行"
+      },
+      {
+        "id": "recover",
+        "title": "恢复连接"
       }
     ]
   },
@@ -307,12 +367,12 @@ export const docsPages: DocsPageInfo[] = [
   {
     "slug": "mcp",
     "title": "MCP 接入",
-    "description": "连接外部 Agent 客户端，通过同一把 Public API Key 使用 AIP 工具。",
+    "description": "通过 OAuth 或已有 API 密钥连接客户端，选择工作区并查询 Agent。",
     "group": "AIP",
     "toc": [
       {
         "id": "prepare",
-        "title": "准备密钥与权限"
+        "title": "选择登录方式"
       },
       {
         "id": "connect",
@@ -657,7 +717,7 @@ export const docsPages: DocsPageInfo[] = [
   {
     "slug": "aip-api-quickstart",
     "title": "API 入门",
-    "description": "在 AIP 创建密钥，调用已保存的 Agent，读取回复并按权限访问业务资源。",
+    "description": "使用已有密钥，调用已保存的 Agent，读取回复并按权限访问业务资源。",
     "group": "AIP",
     "subgroup": "AIP API",
     "toc": [
@@ -786,6 +846,46 @@ export const docsPages: DocsPageInfo[] = [
       {
         "id": "review",
         "title": "检查结果"
+      }
+    ]
+  },
+  {
+    "slug": "gtm-plan",
+    "title": "创建并启用营销计划",
+    "description": "审阅提案、选择待办任务并跟进第一份草稿。",
+    "group": "GTM",
+    "toc": [
+      {
+        "id": "draft",
+        "title": "准备计划"
+      },
+      {
+        "id": "review",
+        "title": "审阅与改稿"
+      },
+      {
+        "id": "activate",
+        "title": "启用后启动任务"
+      }
+    ]
+  },
+  {
+    "slug": "gtm-video",
+    "title": "制作、审阅与交付视频",
+    "description": "从简报选择模板和配音，确认制作方式并检查成片。",
+    "group": "GTM",
+    "toc": [
+      {
+        "id": "brief",
+        "title": "从简报开始"
+      },
+      {
+        "id": "produce",
+        "title": "选择模板、音色和制作方式"
+      },
+      {
+        "id": "delivery",
+        "title": "审阅并取得文件"
       }
     ]
   },
