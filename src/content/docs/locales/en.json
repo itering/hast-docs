@@ -1,27 +1,45 @@
 {
   "overview": {
     "title": "Meet Hast",
-    "description": "Use Agents in Hast AIP, run marketing projects in Hast GTM, and work with the FDE team.",
+    "description": "Use Assistant for everyday work, build reusable Agents or promote a product with GTM.",
     "toc": [
       {
+        "id": "first-use",
+        "title": "Start with a goal"
+      },
+      {
         "id": "platform",
-        "title": "Hast AIP: a platform for FDE delivery"
+        "title": "Everyday work in Hast AIP"
       },
       {
         "id": "products",
-        "title": "Choose a product guide"
-      },
-      {
-        "id": "fde",
-        "title": "FDE: delivering with customers"
-      },
-      {
-        "id": "first-use",
-        "title": "Where to start"
+        "title": "Marketing with Hast GTM"
       },
       {
         "id": "integration",
-        "title": "Programmatic access"
+        "title": "Connect developer tools and services"
+      },
+      {
+        "id": "fde",
+        "title": "Enterprise delivery with FDE"
+      }
+    ]
+  },
+  "aip-work": {
+    "title": "Your first Work with Assistant",
+    "description": "Turn meeting notes into an action list, handle approvals and download the result.",
+    "toc": [
+      {
+        "id": "start",
+        "title": "Start a conversation and check the reply"
+      },
+      {
+        "id": "workspace",
+        "title": "Workspaces and approvals"
+      },
+      {
+        "id": "result",
+        "title": "Download and reuse the result"
       }
     ]
   },
@@ -74,6 +92,42 @@
       {
         "id": "next",
         "title": "Next steps"
+      }
+    ]
+  },
+  "aip-byoa": {
+    "title": "Connect a local Agent with Desktop (BYOA)",
+    "description": "Use Codex or Claude Code on your Mac from AIP and troubleshoot an offline device.",
+    "toc": [
+      {
+        "id": "mac",
+        "title": "Prepare your Mac"
+      },
+      {
+        "id": "connect",
+        "title": "Select a device and test it"
+      },
+      {
+        "id": "recover",
+        "title": "Restore the connection"
+      }
+    ]
+  },
+  "aip-tasks": {
+    "title": "Schedule a Task and check runs",
+    "description": "Test a weekly briefing, set its schedule and verify delivery.",
+    "toc": [
+      {
+        "id": "test",
+        "title": "Test a manual run"
+      },
+      {
+        "id": "repeat",
+        "title": "Run every week"
+      },
+      {
+        "id": "history",
+        "title": "Check execution and delivery"
       }
     ]
   },
@@ -272,6 +326,42 @@
       {
         "id": "agent",
         "title": "Operate through Growth Agent"
+      }
+    ]
+  },
+  "gtm-video": {
+    "title": "Produce, review and deliver a video",
+    "description": "Choose a template, voice and production method, then verify the final file.",
+    "toc": [
+      {
+        "id": "brief",
+        "title": "Start with a brief"
+      },
+      {
+        "id": "produce",
+        "title": "Choose a template, voice and production method"
+      },
+      {
+        "id": "delivery",
+        "title": "Review and retrieve the file"
+      }
+    ]
+  },
+  "gtm-plan": {
+    "title": "Create and activate a marketing plan",
+    "description": "Review a proposal, select tasks and follow the first draft.",
+    "toc": [
+      {
+        "id": "draft",
+        "title": "Prepare a proposal"
+      },
+      {
+        "id": "review",
+        "title": "Review and revise"
+      },
+      {
+        "id": "activate",
+        "title": "Start tasks after activation"
       }
     ]
   },
@@ -517,7 +607,7 @@
   },
   "aip-api-quickstart": {
     "title": "API quickstart",
-    "description": "Create an AIP key, call a saved Agent, read replies, and access authorized business resources.",
+    "description": "Use an existing AIP key to call a saved Agent, read replies, and access authorized business resources.",
     "toc": [
       {
         "id": "prepare",
@@ -587,11 +677,11 @@
   },
   "mcp": {
     "title": "MCP integration",
-    "description": "Connect external Agent clients to AIP tools with a Public API Key.",
+    "description": "Connect with OAuth or an existing API key, choose a workspace and list Agents.",
     "toc": [
       {
         "id": "prepare",
-        "title": "Prepare a key and permissions"
+        "title": "Choose how to sign in"
       },
       {
         "id": "connect",
@@ -603,7 +693,7 @@
       },
       {
         "id": "wechat-accounts",
-        "title": "Discover WeChat accounts"
+        "title": "Discover WeChat customer service accounts"
       },
       {
         "id": "use",

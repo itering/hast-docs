@@ -1,6 +1,6 @@
 <h2 id="connect">连接并发现能力</h2>
 
-使用目标环境的 Backplane 地址：REST 为 `BACKPLANE_URL/api/public/v1`，MCP 为 `BACKPLANE_URL/api/public/v1/mcp`，共用同一个 Profile API 密钥。先完成 [MCP 连接](mcp)和 [API 密钥配置](aip-api-quickstart)。
+新连接请使用 [OAuth](mcp#connect)。AIP 已停止新建和轮换 API 密钥。已签发且未撤销的密钥仍可使用。下文的权限说明适用于使用已有密钥的 [REST](aip-api-quickstart) 和 MCP 客户端。
 
 使用客户端的网页读取工具直接阅读 Docs。MCP 服务器会提供对应环境的文档地址。旧的 `hast://guides/*` 和 `get_guides_topic` 只返回迁移链接，不再包含指南正文。客户端不能读网页时，应说明限制并向用户提供链接，保持现有权限。
 

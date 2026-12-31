@@ -1,3 +1,8 @@
+import GtmVideo, { docsSearchText as GtmVideoSearch } from "../../../content/docs/zh-CN/gtm-video.mdx";
+import GtmPlan, { docsSearchText as GtmPlanSearch } from "../../../content/docs/zh-CN/gtm-plan.mdx";
+import AipByoa, { docsSearchText as AipByoaSearch } from "../../../content/docs/zh-CN/aip-byoa.mdx";
+import AipTasks, { docsSearchText as AipTasksSearch } from "../../../content/docs/zh-CN/aip-tasks.mdx";
+import AipWork, { docsSearchText as AipWorkSearch } from "../../../content/docs/zh-CN/aip-work.mdx";
 import AgentGuide0, { docsSearchText as AgentGuideSearch0 } from "../../../content/docs/zh-CN/aip-agent-client.mdx";
 import AgentGuide1, { docsSearchText as AgentGuideSearch1 } from "../../../content/docs/zh-CN/aip-enterprise-agent.mdx";
 import AgentGuide2, { docsSearchText as AgentGuideSearch2 } from "../../../content/docs/zh-CN/aip-channel-api.mdx";
@@ -51,6 +56,11 @@ export const docsContent = {
   "aip-whatsapp": WhatsAppPage,
   "aip-wechat-kf": WeChatKfPage,
   "aip-slack": SlackPage,
+  "aip-work": AipWork,
+  "aip-tasks": AipTasks,
+  "aip-byoa": AipByoa,
+  "gtm-plan": GtmPlan,
+  "gtm-video": GtmVideo,
   "overview": Page0,
   "aip-overview": Page1,
   "aip-quickstart": Page2,
@@ -95,6 +105,11 @@ export const docsSearchIndex: Record<string, string> = {
   "aip-whatsapp": WhatsAppSearch,
   "aip-wechat-kf": WeChatKfSearch,
   "aip-slack": SlackSearch,
+  "aip-work": AipWorkSearch,
+  "aip-tasks": AipTasksSearch,
+  "aip-byoa": AipByoaSearch,
+  "gtm-plan": GtmPlanSearch,
+  "gtm-video": GtmVideoSearch,
   "overview": Search0,
   "aip-overview": Search1,
   "aip-quickstart": Search2,

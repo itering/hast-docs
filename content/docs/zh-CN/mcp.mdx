@@ -1,28 +1,25 @@
-通过 MCP（Model Context Protocol），你可以让外部 Agent 客户端发现并调用 Hast AIP 的能力，例如管理 Agent、知识库、CRM、渠道和定时任务。MCP 与 Public API 共用一把密钥、同一个 Profile（业务身份）和相同权限。
+用 MCP 将外部客户端连接到 Hast AIP。首次连接可以先列出 Agent，验证账户和工作区。
 
-<h2 id="prepare">准备密钥与权限</h2>
+<h2 id="prepare">选择登录方式</h2>
 
-1. 在 AIP 切换到目标业务身份，打开“API 密钥”。
-2. 创建时选择“单 Agent 对话”或“Profile API 密钥”。前者绑定一个 Agent，勾选发送消息会包含读取该 Agent 全部历史对话。后者按功能授权：查看 Agent 配置使用 `webhooks:read`，创建、修改和调用使用 `webhooks:write`；知识库使用 `knowledge-bases:read/write`，CRM 使用 `business-resources:read/write`。写入自动包含对应读取，也适用于已有的写入权限。
-3. 确认当前环境的 Backplane 服务地址。生产环境使用 `https://backend.hast.so`；开发或自部署环境请向部署管理员确认地址。
-
-已有密钥可以编辑访问范围和权限，无需更换密钥值；保存后对后续 API 和 MCP 请求生效。除写入包含对应读取外，不会自动授予新增能力。工具列表只显示这把密钥有权使用的工具；找不到工具时，先检查权限、当前业务身份并刷新工具列表。
-
-<Warning>
-
-Public API Key 是连接凭证。把真实值保存在客户端的安全凭据配置中，不要写进提示词、公开配置或代码仓库。撤销密钥会同时停止它的 API 与 MCP 访问。
-
-</Warning>
+- **OAuth**：客户端支持浏览器登录时，直接使用 Hast 账户授权。
+- **已有 API 密钥**：仅用于仍在使用旧密钥的集成。AIP 已停止新建和轮换密钥。[核对已有权限](aip-api-quickstart#profile)后再连接。
 
 <h2 id="connect">配置 MCP 客户端</h2>
 
-选择支持 Streamable HTTP 和自定义 `Authorization` 请求头的客户端，添加远程 MCP 服务。将 `BACKPLANE_URL` 替换为当前环境的服务地址，将密钥占位符替换为你的 Public API Key。
+添加远程 **Streamable HTTP** 服务，名称填写 hast。生产环境地址如下。其他环境请使用部署方提供的地址。
+
+`https://backend.hast.so/api/public/v1/mcp`
+
+**OAuth**：不填写固定认证头。连接后在浏览器核对账户和授权范围，确认后返回客户端并刷新工具列表。
+
+**已有 API 密钥**：在客户端的安全凭据设置中配置 Bearer 请求头。以下示例仅展示格式。不要将真实密钥粘贴到对话、共享配置或代码仓库。
 
 ```json
 {
   "mcpServers": {
     "hast": {
-      "url": "BACKPLANE_URL/api/public/v1/mcp",
+      "url": "https://backend.hast.so/api/public/v1/mcp",
       "headers": {
         "Authorization": "Bearer <YOUR_PUBLIC_API_KEY>"
       }
@@ -31,15 +28,15 @@ Public API Key 是连接凭证。把真实值保存在客户端的安全凭据�
 }
 ```
 
-这是配置结构示例，具体字段以客户端要求为准。非本地环境使用 HTTPS；此入口采用 API Key 认证，不提供 MCP OAuth 自动发现。保存后，在客户端连接服务并刷新工具列表。
-
 <h2 id="verify">验证连接并读取指南</h2>
 
-使用 Profile API 密钥时，通过客户端网页读取工具直接阅读公开的 [Agent 客户端指南](aip-agent-client)。连接的 MCP 服务器会提供对应环境的 Docs 域名。旧的 `hast://guides/*` 和 `get_guides_topic` 现在只返回迁移链接，不再提供正文。单 Agent 对话密钥仍只访问绑定 Agent 的对话。
+使用 OAuth 登录后，先调用 `whoami` 确认身份，再用 `list_workspaces` 查看可访问的工作区。选择目标工作区，将返回的 `workspace_id` 传给 `list_agents`。看到预期的 Agent 名称或空列表即表示查询成功。
 
-客户端不能读取公开网页时，可以自行打开指南，或使用具备读取能力的客户端。保持 Agent 原有权限。按任务选择指南：
+> 请列出我可以访问的工作区，等我选定后，只列出其中的 Agent 名称和状态。不要修改任何配置。
 
-| Guide | Topic |
+以下资源操作示例使用 Profile API 密钥。先核对当前身份和工具列表。单 Agent 密钥仅可访问绑定的对话及已授权的附件。
+
+| 指南 | 主题标识 |
 | --- | --- |
 | [通过 Agent 客户端使用 AIP](aip-agent-client) | `overview` |
 | [创建并验证企业 Agent](aip-enterprise-agent) | `enterprise-agent` |
@@ -66,7 +63,7 @@ Public API Key 是连接凭证。把真实值保存在客户端的安全凭据�
 完成客户端配置后，可以发送以下提示词。把业务目标、已有资料和允许执行的操作补充到最后一行。
 
 ```text
-请使用已连接的 Hast AIP MCP，先读取 the Agent client guide at the Docs URL advertised by the server，
+请使用已连接的 Hast AIP MCP，先读取 服务端提供的 Agent 客户端指南，
 再根据我的需求读取对应指南，并发现当前密钥可用的工具和资源。
 不要显示任何凭证。创建 Agent 前先核对可选模型、已有 Skills、知识库和已连接的账户。
 执行异步任务后继续读取状态和事件，直到得到最终结果。
@@ -113,7 +110,7 @@ Public API Key 是连接凭证。把真实值保存在客户端的安全凭据�
 | 认证失败 | 确认地址所属环境、Bearer 请求头，以及密钥是否有效或已被撤销。 |
 | 工具缺失或操作被拒绝 | 核对对应读写权限和资源所属业务身份，更新客户端使用的密钥后重新发现工具。 |
 | 浏览器连接被拒绝 | 浏览器发送的 `Origin` 必须与 MCP 端点主机匹配；跨域网页不能直接连接此入口。 |
-| 客户端要求 OAuth 登录 | 改用支持自定义 Bearer 请求头的远程 MCP 配置。 |
+| OAuth 登录失败 | 核对服务地址和登录账户。若授权已失效，在客户端重新登录并刷新工具列表。 |
 | 参数错误 | 按工具声明分别填写 `path`、`query` 和 `body`，不要把它们平铺在顶层。 |
 | 已接受但没有最终结果 | 继续读取事件和状态；第三方授权、索引或消息投递可能仍未完成。 |
 

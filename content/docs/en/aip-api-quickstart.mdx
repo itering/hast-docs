@@ -1,13 +1,12 @@
 import { ApiKeyLink } from "../../../src/components/docs/task-agent-api-reference";
 
-Call a saved AIP Agent from your server and read its conversation results. Manage API keys in the AIP workbench; REST and [MCP](mcp) share the same keys and permissions. See the [API reference](aip-api-reference) for endpoint details.
+Use [OAuth](mcp#connect) for new connections. AIP no longer issues or rotates API keys. Existing keys remain valid until revoked. The examples below use existing keys. See the [API reference](aip-api-reference).
 
 <h2 id="prepare">Prepare the URL and key</h2>
 
 1. Select the target Profile (business identity) in AIP. [Create and test an Agent](aip-quickstart), save its configuration, and enable it.
-2. Open <ApiKeyLink locale="en" />, create a key, choose the single-Agent conversation access range, and select the Agent to call.
-3. Enable send messages (`agent:invoke`). This includes read conversations (`agent:conversations:read`), which grants access to all of that Agent's historical conversations, including those created by other integrations.
-4. Copy the full key immediately after creation. It will not be shown again.
+2. Open <ApiKeyLink locale="en" /> and verify that your existing single-Agent key is bound to the intended Agent.
+3. Verify that the key has `agent:invoke`. This includes `agent:conversations:read`, which allows reading all prior conversations with the Agent, including those from other integrations.
 
 Set these variables in your server terminal. This is the production URL; use the corresponding backend URL for development or self-hosted deployments:
 
@@ -18,9 +17,9 @@ export HAST_API_KEY='<YOUR_SINGLE_AGENT_KEY>'
 
 <Warning>Send the key in `Authorization: Bearer` on every call. Keep it on the server, never in browser code or public repositories. Revoking a key stops both its API and MCP access.</Warning>
 
-<h2 id="key-rotation">Rotate an API key</h2>
+<h2 id="key-rotation">Move from an existing key to OAuth</h2>
 
-In <ApiKeyLink locale="en" />, switch to the Profile that owns the key and choose **Rotate key**. Before rotating, make sure you can update every integration that uses the key: the old value stops working immediately, with no grace period. The key's name, permissions, and Agent binding stay the same; the new value is shown only once. After rotation, copy it and replace the old value everywhere.
+Reconnect each app using OAuth and verify the original operations in the intended workspace. Revoke the old key only after migrating every dependent app. Revocation stops both REST and MCP access for that key.
 
 <h2 id="send">Submit your first task</h2>
 
@@ -53,7 +52,7 @@ Single-Agent conversations use JSON polling and have no SSE route. Use `GET /age
 
 <h2 id="profile">Use a Profile API key</h2>
 
-To access resources belonging to the current business identity, create a Profile API key in <ApiKeyLink locale="en" /> and grant the required permissions:
+Check your existing Profile API key in <ApiKeyLink locale="en" />. Removing permissions is permanent.
 
 | Purpose | Permission and endpoint |
 | --- | --- |

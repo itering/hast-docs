@@ -1,24 +1,25 @@
-MCP（Model Context Protocol）では外部 Agent クライアントが Hast AIP の Agent、ナレッジベース、CRM、チャネル、スケジュールなどを検出して呼び出せます。Public API と同じキー、Profile（業務上の利用主体）、権限を使います。
+MCP で外部クライアントを Hast AIP に接続します。まず Agent 一覧でアカウントとワークスペースを確認します。
 
-<h2 id="prepare">キーと権限を準備</h2>
+<h2 id="prepare">認証方法を選ぶ</h2>
 
-1. AIP で対象 Profile に切り替え、API キーを開きます。
-2. 単一 Agent 会話キーまたは Profile API キーを選びます。単一 Agent キーは一つの Agent に紐づき、メッセージ送信にはその Agent の全会話履歴の読み取りを含みます。Profile API キーでは機能ごとに選択します。Agent 設定の閲覧は `webhooks:read`、作成・編集・呼び出しは `webhooks:write`、ナレッジは `knowledge-bases:read/write`、CRM と顧客コミュニケーションナレッジは `business-resources:read/write` です。書き込みには対応する読み取りが含まれ、既存キーにも適用されます。
-3. 現在の環境の Backplane URL を確認します。本番環境は `https://backend.hast.so` です。開発環境やセルフホスト環境のアドレスはデプロイ管理者に確認してください。
+- **OAuth** 対応クライアントではブラウザーで Hast アカウントにログインします。
+- **既存の API キー** は引き続き使用できます。新規発行とローテーションは終了しました。[権限を確認](aip-api-quickstart#profile)してから接続します。
 
-既存キーのアクセス範囲と権限はキーの値を変えずに編集でき、保存後の API・MCP リクエストに適用されます。書き込みに対応する読み取り以外の新しい権限は自動追加されません。一覧には許可されたツールのみ表示されるため、見つからない場合は権限と Profile を確認して一覧を更新します。
+<h2 id="connect">MCP クライアントを設定する</h2>
 
-<Warning>実際のキーはクライアントの安全な認証設定に保存し、プロンプト、公開設定、リポジトリに書かないでください。キーを失効させると API と MCP の両方のアクセスが停止します。</Warning>
+リモートの **Streamable HTTP** サーバーを hast という名前で追加します。本番環境では下記の URL を使います。他の環境では管理者に確認します。
 
-<h2 id="connect">MCP クライアントを設定</h2>
+`https://backend.hast.so/api/public/v1/mcp`
 
-Streamable HTTP とカスタム `Authorization` ヘッダーに対応したクライアントで、リモートサーバーを追加します。`BACKPLANE_URL` を環境のアドレスにし、キーのプレースホルダーを置き換えます。
+**OAuth** では固定の認証ヘッダーを設定せず接続します。ブラウザーでアカウントと権限を確認して許可し、クライアントでツール一覧を更新します。
+
+**API キー** ではクライアントの安全な認証情報設定で Bearer ヘッダーを指定します。以下は書式例です。実際のキーは会話、共有設定、リポジトリに貼り付けないでください。
 
 ```json
 {
   "mcpServers": {
     "hast": {
-      "url": "BACKPLANE_URL/api/public/v1/mcp",
+      "url": "https://backend.hast.so/api/public/v1/mcp",
       "headers": {
         "Authorization": "Bearer <YOUR_PUBLIC_API_KEY>"
       }
@@ -27,15 +28,15 @@ Streamable HTTP とカスタム `Authorization` ヘッダーに対応したク�
 }
 ```
 
-これは構造の例です。項目名はクライアントの仕様に合わせます。ローカル開発以外は HTTPS を使います。API キー認証であり、MCP OAuth の自動検出は提供しません。保存して接続し、ツール一覧を更新します。
-
 <h2 id="verify">接続とガイドを確認</h2>
 
-Profile API キーでは、クライアントの Web 読み取り機能で公開 [Agent クライアントガイド](aip-agent-client)を直接読みます。接続した MCP サーバーが環境に対応する Docs ドメインを案内します。従来の `hast://guides/*` と `get_guides_topic` は本文ではなく移行リンクを返します。単一 Agent 会話キーは紐付いた Agent の会話に限定されます。
+OAuth でログインしたら `whoami` で本人情報を確認し、`list_workspaces` で対象を選びます。取得した `workspace_id` を `list_agents` に渡します。一覧が空でもエラーがなければ照会は成功です。
 
-Web を読めないクライアントでは、ガイドを自分で開くか対応するクライアントを使います。Agent の既存権限は維持します。目的に応じてガイドを選びます。
+> 利用できるワークスペースを表示し、私が選んでから、その中の Agent 名と状態だけを一覧にしてください。設定は変更しないでください。
 
-| Guide | Topic |
+以下のリソース操作例では Profile API キーを使います。対象の Profile と利用できるツールを確認してください。単一 Agent キーは対象の会話と許可された添付ファイルに限定されます。
+
+| ガイド | トピック |
 | --- | --- |
 | [Agent クライアントから AIP を使う](aip-agent-client) | `overview` |
 | [企業 Agent を作成して検証する](aip-enterprise-agent) | `enterprise-agent` |
@@ -62,7 +63,7 @@ Web を読めないクライアントでは、ガイドを自分で開くか対�
 接続後、次のプロンプトを使えます。最後の行に目標、資料、許可する操作を指定してください。
 
 ```text
-接続済みの Hast AIP MCP を使い、最初に the Agent client guide at the Docs URL advertised by the server を読んでください。
+接続済みの Hast AIP MCP を使い、最初に サーバーが案内する Agent クライアントガイド を読んでください。
 次に目的に合うガイドを読み、このキーで使えるツールとリソースを確認してください。
 認証情報は表示しないでください。Agent 作成前にモデル、Skills、ナレッジ、接続済みアカウントを確認してください。
 非同期処理では状態とイベントを最終結果まで読み取ってください。
@@ -109,7 +110,7 @@ Slack App／Telegram Bot 自動作成、Agent 実行履歴、メール名とチ�
 | 認証失敗 | 環境、Bearer ヘッダー、キーの有効性・失効 |
 | ツールがない、操作拒否 | 読み書き権限と所属 Profile。キー変更後に再検出 |
 | ブラウザ接続拒否 | `Origin` がエンドポイントのホストと一致する必要があり、別オリジンからは直接接続できない |
-| OAuth ログインを要求 | カスタム Bearer ヘッダー対応の設定を使用 |
+| OAuth ログイン失敗 | 接続先とアカウントを確認し、認可の期限が切れていればログインし直してツールを更新します。 |
 | 引数エラー | `path`、`query`、`body` を平坦化せず定義どおりに指定 |
 | 受け付けたが未完了 | イベントと状態を継続確認。認証、索引化、配信が待機中の可能性 |
 

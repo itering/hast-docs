@@ -1,13 +1,12 @@
 import { ApiKeyLink } from "../../../src/components/docs/task-agent-api-reference";
 
-从你的服务端调用 AIP 中已保存的 Agent，并读取对话结果。API 密钥在 AIP 工作台管理；REST API 和 [MCP](mcp) 使用相同的密钥与权限。完整接口见 [API 参考](aip-api-reference)。
+新连接请使用 [OAuth](mcp#connect)。AIP 已停止新建和轮换 API 密钥。已签发且未撤销的密钥仍可使用。下文以已有密钥为例。接口见 [API 参考](aip-api-reference)。
 
 <h2 id="prepare">准备地址与密钥</h2>
 
 1. 在 AIP 切换到目标 Profile（业务身份）。先[创建并调试 Agent](aip-quickstart)，确认已保存配置并启用。
-2. 打开 <ApiKeyLink />，创建密钥，访问范围选择“单 Agent 对话”，再选择要调用的 Agent。
-3. 勾选“发送消息”（`agent:invoke`）。它同时包含“读取对话”（`agent:conversations:read`），可读取该 Agent 的全部历史对话，包括其他集成创建的对话。
-4. 创建后立即复制完整密钥；页面之后不会再次显示完整值。
+2. 在 <ApiKeyLink /> 中确认已有单 Agent 对话密钥绑定了目标 Agent。
+3. 确认密钥有发送消息权限（`agent:invoke`）。该权限包含读取对话（`agent:conversations:read`），可读取该 Agent 的全部历史对话，包括其他集成创建的对话。
 
 在服务端终端设置环境变量。生产环境地址如下，开发或自部署环境请使用对应的后端地址：
 
@@ -18,9 +17,9 @@ export HAST_API_KEY='<你的单 Agent 对话密钥>'
 
 <Warning>每次调用都通过 `Authorization: Bearer` 发送密钥。密钥只能保存在服务端，不要放入浏览器代码或公开仓库。撤销密钥会同时停止它的 API 与 MCP 访问。</Warning>
 
-<h2 id="key-rotation">轮换 API 密钥</h2>
+<h2 id="key-rotation">从旧密钥迁移到 OAuth</h2>
 
-在 <ApiKeyLink /> 中切换到该密钥所属的 Profile，选择“轮换密钥”。轮换前请确认可以更新所有使用该密钥的集成，因为旧值会立即失效，没有宽限期。密钥名称、权限和 Agent 绑定保持不变，新值仅显示一次；完成后请复制新值并替换所有旧值。
+逐个检查使用旧密钥的应用。通过 OAuth 重新连接后，在目标工作区验证原有操作。确认所有依赖都已迁移，再撤销旧密钥。撤销会同时停止该密钥的 REST 和 MCP 访问。
 
 <h2 id="send">发送第一条任务</h2>
 
@@ -53,7 +52,7 @@ curl --fail-with-body \
 
 <h2 id="profile">使用 Profile API 密钥</h2>
 
-需要按功能访问当前业务身份的资源时，在 <ApiKeyLink /> 创建“Profile API 密钥”，按需授权：
+在 <ApiKeyLink /> 中核对已有 Profile API 密钥的权限。可以移除权限，但移除后无法恢复。
 
 | 用途 | 权限与入口 |
 | --- | --- |
